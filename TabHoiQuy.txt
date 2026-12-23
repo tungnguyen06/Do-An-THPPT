@@ -1,0 +1,125 @@
+A.1. Callback điều phối onCalc (HoiQuy_App.mlapp)
+
+function onCalc(app, ~, ~)
+    try
+        x = parseVec(app.XEdit.Value, 'x');
+        y = parseVec(app.YEdit.Value, 'y');
+        xEval = app.XEvalEdit.Value;
+        method = app.MethodDD.Value;
+
+        if contains(method, 'Tuyến tính')
+            [yPred, eqStr, R2, modelFunc] = hoiquyTuyenTinh(x, y, xEval);
+        elseif contains(method, 'Hàm mũ')
+            [yPred, eqStr, R2, modelFunc] = hoiquyHamMu(x, y, xEval);
+        elseif contains(method, 'Mũ e')
+            [yPred, eqStr, R2, modelFunc] = hoiquyMuE(x, y, xEval);
+        else
+            [yPred, eqStr, R2, modelFunc] = hoiquyLogarit(x, y, xEval);
+        end
+
+        app.EqOut.Value = eqStr;
+        app.R2Out.Value = sprintf('%.6f', R2);
+        app.ValOut.Value = sprintf('%.6g', yPred);
+
+        xMin = min([x, xEval]); xMax = max([x, xEval]);
+        if contains(method, 'Hàm mũ') || contains(method, 'Logarit')
+            xMin = max(1e-3, xMin);
+        end
+        xs = linspace(xMin, xMax, 300);
+        ys = modelFunc(xs);
+
+        cla(app.Axes); hold(app.Axes, 'on');
+        plot(app.Axes, xs, ys, 'b-', 'LineWidth', 1.8, 'DisplayName', eqStr);
+        plot(app.Axes, x, y, 'ko', 'MarkerSize', 7, 'MarkerFaceColor', [0.9 0.6 0.1], ...
+            'DisplayName', 'Dữ liệu thực');
+        plot(app.Axes, xEval, yPred, 'r^', 'MarkerSize', 9, 'MarkerFaceColor', 'r', ...
+            'DisplayName', sprintf('Dự đoán (%.3g, %.4g)', xEval, yPred));
+        grid(app.Axes, 'on'); legend(app.Axes, 'Location', 'best');
+        title(app.Axes, ['Hồi quy: ' method]); xlabel(app.Axes, 'x'); ylabel(app.Axes, 'y');
+        hold(app.Axes, 'off');
+    catch ME
+        uialert(app.UIFigure, ME.message, 'Lỗi Hồi quy', 'Icon', 'error');
+    end
+
+A.2. Năm hàm con lồng bên trong onCalc
+
+    function v = parseVec(vecStr, name)
+        s = strtrim(char(vecStr));
+        if isempty(s), error('Vui lòng nhập dữ liệu %s.', name); end
+        s = regexprep(s, '^\[|\]$', '');
+        s = strrep(strrep(s, ';', ' '), ',', ' ');
+        v = str2num(s); %#ok<ST2NM>
+        if isempty(v) || ~isnumeric(v) || any(isnan(v)) || any(isinf(v))
+            error('Dữ liệu %s không hợp lệ.', name);
+        end
+        v = reshape(double(v), 1, []);
+    end
+
+    function [yPred, eqStr, R2, modelFunc, params] = hoiquyTuyenTinh(x, y, xEval)
+        if length(x) ~= length(y) || length(x) < 2
+            error('Cần ít nhất 2 cặp dữ liệu (x, y) có cùng độ dài.');
+        end
+        xm = mean(x); ym = mean(y);
+        denom = sum((x - xm).^2);
+        if denom == 0, error('Các giá trị x không thể giống nhau hoàn toàn.'); end
+        a1 = sum((x - xm) .* (y - ym)) / denom;
+        a0 = ym - a1 * xm;
+        modelFunc = @(xq) a1 .* xq + a0;
+        ssRes = sum((y - modelFunc(x)).^2);
+        ssTot = sum((y - ym).^2);
+        R2 = 1; if ssTot ~= 0, R2 = 1 - ssRes / ssTot; end
+        params = [a1, a0];
+        if a0 >= 0, eqStr = sprintf('y = %.4g*x + %.4g', a1, a0);
+        else,       eqStr = sprintf('y = %.4g*x - %.4g', a1, abs(a0)); end
+        yPred = []; if ~isempty(xEval), yPred = modelFunc(xEval); end
+    end
+
+    function [yPred, eqStr, R2, modelFunc] = hoiquyHamMu(x, y, xEval)
+        if length(x) ~= length(y) || length(x) < 2
+            error('Cần ít nhất 2 cặp dữ liệu (x, y) có cùng độ dài.');
+        end
+        if any(x <= 0) || any(y <= 0)
+            error('Hồi quy hàm mũ y = a*x^b yêu cầu tất cả x > 0 và y > 0.');
+        end
+        [~, ~, ~, ~, p] = hoiquyTuyenTinh(log(x), log(y), []);
+        b = p(1); a = exp(p(2));
+        modelFunc = @(xq) a .* (xq .^ b);
+        ssRes = sum((y - modelFunc(x)).^2); ssTot = sum((y - mean(y)).^2);
+        R2 = 1; if ssTot ~= 0, R2 = 1 - ssRes / ssTot; end
+        eqStr = sprintf('y = %.4g * x^(%.4g)', a, b);
+        yPred = modelFunc(xEval);
+    end
+
+    function [yPred, eqStr, R2, modelFunc] = hoiquyMuE(x, y, xEval)
+        if length(x) ~= length(y) || length(x) < 2
+            error('Cần ít nhất 2 cặp dữ liệu (x, y) có cùng độ dài.');
+        end
+        if any(y <= 0)
+            error('Hồi quy mũ e (y = a*e^(bx)) yêu cầu tất cả y > 0.');
+        end
+        [~, ~, ~, ~, p] = hoiquyTuyenTinh(x, log(y), []);
+        b = p(1); a = exp(p(2));
+        modelFunc = @(xq) a .* exp(b .* xq);
+        ssRes = sum((y - modelFunc(x)).^2); ssTot = sum((y - mean(y)).^2);
+        R2 = 1; if ssTot ~= 0, R2 = 1 - ssRes / ssTot; end
+        eqStr = sprintf('y = %.4g * e^(%.4g*x)', a, b);
+        yPred = modelFunc(xEval);
+    end
+
+    function [yPred, eqStr, R2, modelFunc] = hoiquyLogarit(x, y, xEval)
+        if length(x) ~= length(y) || length(x) < 2
+            error('Cần ít nhất 2 cặp dữ liệu (x, y) có cùng độ dài.');
+        end
+        if any(x <= 0)
+            error('Hồi quy logarit y = a + b*ln(x) yêu cầu tất cả x > 0.');
+        end
+        [~, ~, ~, ~, p] = hoiquyTuyenTinh(log(x), y, []);
+        b = p(1); a = p(2);
+        modelFunc = @(xq) a + b .* log(xq);
+        ssRes = sum((y - modelFunc(x)).^2); ssTot = sum((y - mean(y)).^2);
+        R2 = 1; if ssTot ~= 0, R2 = 1 - ssRes / ssTot; end
+        if b >= 0, eqStr = sprintf('y = %.4g + %.4g*ln(x)', a, b);
+        else,      eqStr = sprintf('y = %.4g - %.4g*ln(x)', a, abs(b)); end
+        yPred = modelFunc(xEval);
+    end
+end

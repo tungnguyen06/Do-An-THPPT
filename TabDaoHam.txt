@@ -1,0 +1,123 @@
+        function ExcuteButtonPushed(app, event)
+            try
+                inputType = app.InputTypeDropDown.Value;
+                method = app.MethodDropDown.Value;   % 'Taylor tiến', 'Taylor lùi', 'Taylor giữa'
+                order = app.OrderDropDown.Value;     % 'O(h)', 'O(h^2)', 'O(h^3)', 'O(h^4)'
+                xi = app.xiEditField.Value;          % Điểm cần tính đạo hàm xi
+
+                if strcmp(inputType, 'Hàm số')
+                    funcStr = vectorize(app.FuncEditField.Value);
+                    f = str2func(['@(x) ' funcStr]);
+                    h = app.hEditField.Value;
+                    
+                    if h <= 0
+                        uialert(app.UIFigure, 'Bước nhảy h phải lớn hơn 0!', 'Lỗi bước nhảy');
+                        return;
+                    end
+                    
+                    % Tạo mảng 9 điểm cách đều quanh xi: từ (xi - 4h) đến (xi + 4h)
+                    x = xi + (-4:4) * h;
+                    y = f(x);
+                    idx = 5; % Tâm xi luôn nằm chính giữa (phần tử thứ 5)
+        
+                else
+                    rawData = app.DataUITable.Data;
+                    cleanData = rawData(~any(isnan(rawData), 2), :);
+                    if size(cleanData, 1) < 2
+                        uialert(app.UIFigure, 'Bảng cần ít nhất 2 điểm dữ liệu!', 'Lỗi dữ liệu');
+                        return;
+                    end
+                    
+                    x = cleanData(:, 1)';
+                    y = cleanData(:, 2)';
+                    h = x(2) - x(1);
+                    
+                    idx = find(abs(x - xi) < 1e-6, 1);
+                    if isempty(idx)
+                        uialert(app.UIFigure, 'Giá trị xi phải nằm trong cột X của bảng!', 'Sai điểm xi');
+                        return;
+                    end
+                end
+        
+                switch method
+                    case 'Taylor tiến'
+                        switch order
+                            case 'O(h)'
+                                if idx + 1 > length(x)
+                                    uialert(app.UIFigure, 'Thiếu 1 điểm phía sau xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (y(idx+1) - y(idx)) / h;
+                                
+                            case 'O(h^2)'
+                                if idx + 2 > length(x)
+                                    uialert(app.UIFigure, 'Thiếu 2 điểm phía sau xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (-y(idx+2) + 4*y(idx+1) - 3*y(idx)) / (2*h);
+                                
+                            case 'O(h^3)'
+                                if idx + 3 > length(x)
+                                    uialert(app.UIFigure, 'Thiếu 3 điểm phía sau xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (2*y(idx+3) - 9*y(idx+2) + 18*y(idx+1) - 11*y(idx)) / (6*h);
+                                
+                            case 'O(h^4)'
+                                if idx + 4 > length(x)
+                                    uialert(app.UIFigure, 'Thiếu 4 điểm phía sau xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (-3*y(idx+4) + 16*y(idx+3) - 36*y(idx+2) + 48*y(idx+1) - 25*y(idx)) / (12*h);
+                        end
+                        
+                    case 'Taylor lùi'
+                        switch order
+                            case 'O(h)'
+                                if idx - 1 < 1
+                                    uialert(app.UIFigure, 'Thiếu 1 điểm phía trước xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (y(idx) - y(idx-1)) / h;
+                                
+                            case 'O(h^2)'
+                                if idx - 2 < 1
+                                    uialert(app.UIFigure, 'Thiếu 2 điểm phía trước xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (3*y(idx) - 4*y(idx-1) + y(idx-2)) / (2*h);
+                                
+                            case 'O(h^3)'
+                                if idx - 3 < 1
+                                    uialert(app.UIFigure, 'Thiếu 3 điểm phía trước xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (11*y(idx) - 18*y(idx-1) + 9*y(idx-2) - 2*y(idx-3)) / (6*h);
+                                
+                            case 'O(h^4)'
+                                if idx - 4 < 1
+                                    uialert(app.UIFigure, 'Thiếu 4 điểm phía trước xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (25*y(idx) - 48*y(idx-1) + 36*y(idx-2) - 16*y(idx-3) + 3*y(idx-4)) / (12*h);
+                        end
+                        
+                    case 'Taylor giữa'
+                        switch order
+                            case {'O(h)', 'O(h^3)'}
+                                uialert(app.UIFigure, 'Taylor giữa chỉ hỗ trợ bậc chẵn O(h^2) và O(h^4) do tính đối xứng!', 'Thông báo');
+                                return;
+                                
+                            case 'O(h^2)'
+                                if idx - 1 < 1 || idx + 1 > length(x)
+                                    uialert(app.UIFigure, 'Cần có 1 điểm ở mỗi bên xi cho Taylor giữa O(h^2)!', 'Thiếu điểm'); return;
+                                end
+                                dy = (y(idx+1) - y(idx-1)) / (2*h);
+                                
+                            case 'O(h^4)'
+                                if idx - 2 < 1 || idx + 2 > length(x)
+                                    uialert(app.UIFigure, 'Cần có 2 điểm ở mỗi bên xi cho Taylor giữa O(h^4)!', 'Thiếu điểm'); return;
+                                end
+                                dy = (-y(idx+2) + 8*y(idx+1) - 8*y(idx-1) + y(idx-2)) / (12*h);
+                        end
+                end
+        
+                % Hiển thị kết quả đạo hàm f'(xi)
+                app.ResultEditField.Value = num2str(dy, '%.6f');
+                
+            catch ME
+                uialert(app.UIFigure, ['Lỗi tính toán: ' ME.message], 'Thông báo lỗi');
+            end
+        end

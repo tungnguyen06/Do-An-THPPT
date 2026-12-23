@@ -1,0 +1,2090 @@
+classdef DoAnThppt < matlab.apps.AppBase
+
+    % Properties that correspond to app components
+    properties (Access = public)
+        UIFigure                      matlab.ui.Figure
+        TabGroup                      matlab.ui.container.TabGroup
+        TabTimNghiem                  matlab.ui.container.Tab
+        EditFieldRoot                 matlab.ui.control.EditField
+        EditFieldRootLabel            matlab.ui.control.Label
+        LabelErrorReport              matlab.ui.control.Label
+        KnobMethod                    matlab.ui.control.DiscreteKnob
+        KnobMethodLabel               matlab.ui.control.Label
+        EditFieldLoop                 matlab.ui.control.NumericEditField
+        EditFieldLoopLabel            matlab.ui.control.Label
+        EditFieldError                matlab.ui.control.NumericEditField
+        EditFieldErrorLabel           matlab.ui.control.Label
+        EditFieldDistance             matlab.ui.control.EditField
+        EditFieldDistanceLabel        matlab.ui.control.Label
+        EditFieldFunction             matlab.ui.control.EditField
+        EditFieldFunctionLabel        matlab.ui.control.Label
+        UIAxes1                       matlab.ui.control.UIAxes
+        TabNoiSuy                     matlab.ui.container.Tab
+        KetQuaEditField               matlab.ui.control.EditField
+        KetQuaEditFieldLabel          matlab.ui.control.Label
+        XCanTinhEditField             matlab.ui.control.NumericEditField
+        XCanTinhEditFieldLabel        matlab.ui.control.Label
+        DaThucTextArea                matlab.ui.control.TextArea
+        DaThucTextAreaLabel           matlab.ui.control.Label
+        YEditField                    matlab.ui.control.EditField
+        XEditFieldLabel_2             matlab.ui.control.Label
+        XEditField                    matlab.ui.control.EditField
+        XEditFieldLabel               matlab.ui.control.Label
+        BangLabel                     matlab.ui.control.Label
+        BangTSPTable                  matlab.ui.control.Table
+        NoiSuyButton                  matlab.ui.control.Button
+        TimDaThucButton               matlab.ui.control.Button
+        PhuongPhapGroup               matlab.ui.container.ButtonGroup
+        LagrangeButton                matlab.ui.control.RadioButton
+        NewtonButton                  matlab.ui.control.RadioButton
+        DoThiAxes                     matlab.ui.control.UIAxes
+        TabHoiQuy                     matlab.ui.container.Tab
+        MainGrid                      matlab.ui.container.GridLayout
+        RightGrid                     matlab.ui.container.GridLayout
+        ResPanel                      matlab.ui.container.Panel
+        ResGrid                       matlab.ui.container.GridLayout
+        ValOut                        matlab.ui.control.EditField
+        Label_9                       matlab.ui.control.Label
+        R2Out                         matlab.ui.control.EditField
+        Label_8                       matlab.ui.control.Label
+        EqOut                         matlab.ui.control.EditField
+        Label_7                       matlab.ui.control.Label
+        Axes                          matlab.ui.control.UIAxes
+        InputPanel                    matlab.ui.container.Panel
+        InputGrid                     matlab.ui.container.GridLayout
+        ClearBtn                      matlab.ui.control.Button
+        SampleBtn                     matlab.ui.control.Button
+        CalcBtn                       matlab.ui.control.Button
+        XEvalEdit                     matlab.ui.control.NumericEditField
+        Label_5                       matlab.ui.control.Label
+        MethodDD                      matlab.ui.control.DropDown
+        Label_4                       matlab.ui.control.Label
+        YEdit                         matlab.ui.control.EditField
+        Label_3                       matlab.ui.control.Label
+        XEdit                         matlab.ui.control.EditField
+        Label_2                       matlab.ui.control.Label
+        TabDaoHam                     matlab.ui.container.Tab
+        xiEditField                   matlab.ui.control.NumericEditField
+        xiEditFieldLabel              matlab.ui.control.Label
+        OrderDropDown                 matlab.ui.control.DropDown
+        OrderDropDownLabel            matlab.ui.control.Label
+        ExcuteButton                  matlab.ui.control.Button
+        ResultEditField               matlab.ui.control.EditField
+        ResultEditFieldLabel          matlab.ui.control.Label
+        hEditField                    matlab.ui.control.NumericEditField
+        hEditFieldLabel               matlab.ui.control.Label
+        FuncEditField                 matlab.ui.control.EditField
+        FuncEditFieldLabel            matlab.ui.control.Label
+        MethodDropDown                matlab.ui.control.DropDown
+        MethodDropDownLabel           matlab.ui.control.Label
+        InputTypeDropDown             matlab.ui.control.DropDown
+        InputTypeDropDownLabel        matlab.ui.control.Label
+        Button_XoaHang                matlab.ui.control.Button
+        Button_ThemHang               matlab.ui.control.Button
+        DataUITable                   matlab.ui.control.Table
+        TabTichPhan                   matlab.ui.container.Tab
+        TPTrangThaiLabel              matlab.ui.control.Label
+        TPThongTinLabel               matlab.ui.control.Label
+        TPDatLaiButton                matlab.ui.control.Button
+        TPTinhButton                  matlab.ui.control.Button
+        TPKetQuaEditField             matlab.ui.control.EditField
+        TPKetQuaLabel                 matlab.ui.control.Label
+        TPDieuKienLabel               matlab.ui.control.Label
+        TPBangPanel                   matlab.ui.container.Panel
+        TPXoaDongButton               matlab.ui.control.Button
+        TPThemDongButton              matlab.ui.control.Button
+        TPBangDuLieu                  matlab.ui.control.Table
+        TPHamPanel                    matlab.ui.container.Panel
+        TPHuongDanLabel               matlab.ui.control.Label
+        TPNEditField                  matlab.ui.control.NumericEditField
+        TPNLabel                      matlab.ui.control.Label
+        TPCanBEditField               matlab.ui.control.NumericEditField
+        TPCanBLabel                   matlab.ui.control.Label
+        TPCanAEditField               matlab.ui.control.NumericEditField
+        TPCanALabel                   matlab.ui.control.Label
+        TPBieuThucEditField           matlab.ui.control.EditField
+        TPBieuThucLabel               matlab.ui.control.Label
+        TPPhuongPhapDropDown          matlab.ui.control.DropDown
+        TPPhuongPhapLabel             matlab.ui.control.Label
+        TPNguonDropDown               matlab.ui.control.DropDown
+        TPNguonLabel                  matlab.ui.control.Label
+        TPUIAxes                      matlab.ui.control.UIAxes
+        TabGioiThieuNhom              matlab.ui.container.Tab
+        MSSVLabel                     matlab.ui.control.Label
+        TnLabel                       matlab.ui.control.Label
+        PhncngLabel                   matlab.ui.control.Label
+        TabtchphnLabel                matlab.ui.control.Label
+        TabhiquyLabel                 matlab.ui.control.Label
+        LPhiHng22207112Label          matlab.ui.control.Label
+        TabtmnghimohmLabel            matlab.ui.control.Label
+        TabnisuyLabel                 matlab.ui.control.Label
+        NguynNgcMinhTho24207041Label  matlab.ui.control.Label
+        TnThtThinBo24207004Label      matlab.ui.control.Label
+        NguynQuangTng24207047Label    matlab.ui.control.Label
+        GiithiunhmLabel               matlab.ui.control.Label
+    end
+
+    
+    properties (Access = private)
+        KetQua      % ket qua tu ns_newton / ns_lagrange
+        DuLieuX
+        DuLieuY
+    end
+
+    
+    methods (Access = private)
+        % ===========================================================$
+        % Function cho TabTimNghiem
+        % ===========================================================$
+        function Excute(app)
+            func = app.EditFieldFunction.Value;
+            dis = strtrim(app.EditFieldDistance.Value);
+            error = app.EditFieldError.Value;
+            metd = app.KnobMethod.Value;
+            app.LabelErrorReport.Text = 'Không có lỗi xảy ra';
+            
+            f = str2func(['@(x) ' vectorize(func)]); % Lay ham so
+
+            arr = sscanf(dis, '[%f, %f]'); % Lay khoang phan ly nghiem
+            if numel(arr) == 2
+                a = arr(1);
+                b = arr(2);
+            else
+                app.LabelErrorReport.Text = sprintf('Vui lòng nhập khoảng phân ly hoặc nhập lại\nkhoảng phân ly cho đúng cấu trúc.');
+                return;
+            end
+
+            t = linspace(a, b, 10000);
+            y = f(t);
+
+            switch metd
+                case 'Bisection'
+                    [r, N] = solveBisection(app, f, a, b, error);
+                case 'FixedPoint'
+                    [r, N] = solveFixedPoint(app, f, a, b, error);
+                case 'Newton'
+                    [r, N] = solveNewton(app, f, a, b, error);
+                case 'Secant'
+                    [r, N] = solveSecant(app, f, a, b, error);
+            end
+
+            cla(app.UIAxes1);
+            hold(app.UIAxes1, 'on');
+
+            plot(app.UIAxes1, t, y, 'b-', 'LineWidth', 1.8, 'DisplayName', 'f(x)');
+            yline(app.UIAxes1, 0, 'k--', 'LineWidth', 1.2, 'DisplayName', 'y = 0');
+
+            rd = str2double(r);
+            if ~isnan(rd) && isreal(rd)
+                plot(app.UIAxes1, rd, f(rd), 'ro', 'MarkerSize', 8, 'MarkerFaceColor', 'r', ...
+                    'DisplayName', sprintf('Nghiệm (x ≈ %.6f)', rd));
+            end
+            hold(app.UIAxes1, 'off');
+            grid(app.UIAxes1, 'on');
+            legend(app.UIAxes1, 'Location', 'best');
+            xlabel(app.UIAxes1, 'x');
+            ylabel(app.UIAxes1, 'f(x)');
+            title(app.UIAxes1, ['Đồ thị hàm số trên khoảng [', num2str(a), ', ', num2str(b), ']']);
+
+            app.EditFieldRoot.Value = r;
+            app.EditFieldLoop.Value = N;
+        end
+        
+        function [root, iter] = solveBisection(app, fx, a, b, e)
+            fa = fx(a);
+            fb = fx(b);
+            if fa == 0
+                root = num2str(a); iter = 0; return;
+            elseif fb == 0
+                root = num2str(b); iter = 0; return;
+            elseif fa * fb > 0
+                app.LabelErrorReport.Text = 'Khoảng phân ly không đổi dấu: f(a)*f(b) > 0.';
+                root = '';
+                iter = 0;
+                return;
+            end
+
+            iter = 0;
+            maxIter = 10000;
+            while (b - a) / 2 >= e && iter < maxIter
+                iter = iter + 1;
+                c = (a + b) / 2;
+                fc = fx(c);
+                if fc == 0
+                    a = c; b = c;
+                    break;
+                elseif fa * fc < 0
+                    b = c; fb = fc;
+                else
+                    a = c; fa = fc;
+                end
+            end
+            if iter == maxIter
+                app.LabelErrorReport.Text = 'Vượt quá số lần lặp tối đa.';
+            end
+            root = (a + b) / 2;
+            root = num2str(root);
+        end
+        
+        function [root, iter] = solveFixedPoint(app, gx, a, b, e)
+            x0 = (a + b) / 2;
+            iter = 0;
+            maxIter = 10000;
+            while iter < maxIter
+                iter = iter + 1;
+                x1 = gx(x0);
+                if isnan(x1) || isinf(x1)
+                    app.LabelErrorReport.Text = 'Quá trình lặp phân kỳ hoặc không xác định.';
+                    root = '';
+                    return;
+                end
+                if abs(x1 - x0) < e
+                    root = num2str(x1);
+                    return;
+                end
+                x0 = x1;
+            end
+            app.LabelErrorReport.Text = 'Vượt quá số lần lặp tối đa.';
+            root = num2str(x1);
+        end
+        
+        function [root, iter] = solveNewton(app, fx, a, b, e)
+            syms x
+            fSym = fx(x);
+            dfFunc = matlabFunction(diff(fSym, x, 1), 'Vars', x);
+            d2fFunc = matlabFunction(diff(fSym, x, 2), 'Vars', x);
+
+            fa = fx(a);
+            d2fa = d2fFunc(a);
+            if ~isnan(fa * d2fa) && (fa * d2fa > 0)
+                x0 = a;
+            else
+                x0 = b;
+            end
+
+            iter = 0;
+            maxIter = 10000;
+            while iter < maxIter
+                iter = iter + 1;
+                dfx = dfFunc(x0);
+                if dfx == 0 || isnan(dfx)
+                    app.LabelErrorReport.Text = 'Đạo hàm = 0 hoặc không xác định.';
+                    root = '';
+                    return;
+                end
+                x1 = x0 - fx(x0) / dfx;
+                if isnan(x1) || isinf(x1)
+                    app.LabelErrorReport.Text = 'Phương pháp Newton không hội tụ.';
+                    root = '';
+                    return;
+                end
+                if abs(x1 - x0) < e
+                    root = num2str(x1);
+                    return;
+                end
+                x0 = x1;
+            end
+            app.LabelErrorReport.Text = 'Vượt quá số lần lặp tối đa.';
+            root = num2str(x1);
+        end
+        
+        function [root, iter] = solveSecant(app, fx, a, b, e)
+            syms x
+            fSym = fx(x);
+            d2fFunc = matlabFunction(diff(fSym, x, 2), 'Vars', x);
+
+            fa = fx(a);
+            d2fa = d2fFunc(a);
+
+            % Chọn điểm khởi đầu x0 và điểm cố định d theo điều kiện: f(x0) * f''(x0) < 0
+            if ~isnan(fa * d2fa) && (fa * d2fa < 0)
+                x0 = a;
+                d = b;
+            else
+                x0 = b;
+                d = a;
+            end
+
+            fd = fx(d);
+            iter = 0;
+            maxIter = 10000;
+
+            while iter < maxIter
+                iter = iter + 1;
+                fx0 = fx(x0);
+                denom = fd - fx0;
+
+                if denom == 0 || isnan(denom)
+                    app.LabelErrorReport.Text = 'Mẫu số dây cung = 0 hoặc không xác định.';
+                    root = '';
+                    return;
+                end
+
+                x1 = x0 - ((d - x0) / denom) * fx0;
+
+                if isnan(x1) || isinf(x1)
+                    app.LabelErrorReport.Text = 'Phương pháp dây cung không hội tụ.';
+                    root = '';
+                    return;
+                end
+
+                if abs(x1 - x0) < e
+                    root = num2str(x1);
+                    return;
+                end
+
+                x0 = x1;
+            end
+
+            app.LabelErrorReport.Text = 'Vượt quá số lần lặp tối đa.';
+            root = num2str(x1);
+        end
+        
+        % ======================================================
+        % Hàm cho TabNoiSuy
+        % ======================================================
+
+        function v = docVector(~, chuoi)
+            chuoi = strtrim(strrep(strrep(chuoi, '[', ''), ']', ''));
+            v = str2double(regexp(chuoi, '[\s,;]+', 'split'));
+            if isempty(chuoi) || any(isnan(v))
+                error('Dữ liệu nhập không hợp lệ: "%s"', chuoi);
+            end
+        end
+
+        function pp = phuongPhapDangChon(app)
+            if app.NewtonButton.Value
+                pp = 'Newton';
+            else
+                pp = 'Lagrange';
+            end
+        end
+
+        function hienBangTSP(app, T)
+            n = size(T, 1);
+            ten = [{'x', 'y'}, arrayfun(@(k) sprintf('TSP %d', k), 1:n-1, 'UniformOutput', false)];
+            o = cell(n, n+1);
+            o(:,1) = num2cell(app.DuLieuX(:));
+            for i = 1:n
+                for j = 1:n
+                    if isnan(T(i,j)), o{i,j+1} = ''; else, o{i,j+1} = T(i,j); end
+                end
+            end
+            app.BangTSPTable.ColumnName = ten;
+            app.BangTSPTable.Data = o;
+        end
+
+        function veDoThi(app, diem)
+            x = app.DuLieuX;  y = app.DuLieuY;
+            lo = min(x);  hi = max(x);
+            if ~isempty(diem), lo = min(lo, diem(1));  hi = max(hi, diem(1)); end
+            le = 0.05 * (hi - lo);
+            t = linspace(lo - le, hi + le, 400);
+            ax = app.DoThiAxes;
+            cla(ax);
+            plot(ax, t, app.KetQua.f(t), '-', 'LineWidth', 1.8, ...
+                'Color', [0.20 0.45 0.80], 'DisplayName', 'Đa thức nội suy');
+            hold(ax, 'on');
+            plot(ax, x, y, 'o', 'MarkerSize', 8, 'MarkerFaceColor', [0.95 0.75 0.10], ...
+                'MarkerEdgeColor', 'k', 'DisplayName', 'Dữ liệu thực');
+            if ~isempty(diem)
+                plot(ax, diem(1), diem(2), 'p', 'MarkerSize', 15, ...
+                    'MarkerFaceColor', [0.85 0.20 0.20], 'MarkerEdgeColor', 'k', ...
+                    'DisplayName', sprintf('P(%g)', diem(1)));
+            end
+            hold(ax, 'off');
+            legend(ax, 'Location', 'best');
+            grid(ax, 'on');
+        end
+                function kq = noiSuy(app, pp, x, y)
+            % Kiem tra du lieu
+            x = x(:).';  y = y(:).';
+            if numel(x) ~= numel(y)
+                error('Số phần tử x (%d) và y (%d) không bằng nhau.', numel(x), numel(y));
+            end
+            if numel(x) < 2
+                error('Cần ít nhất 2 mốc nội suy.');
+            end
+            if numel(unique(x)) < numel(x)
+                error('Các mốc x phải khác nhau từng đôi.');
+            end
+            switch pp
+                case 'Newton',   kq = app.noiSuyNewton(x, y);
+                case 'Lagrange', kq = app.noiSuyLagrange(x, y);
+            end
+        end
+
+        function kq = noiSuyNewton(app, x, y)
+            n = numel(x);
+            T = nan(n, n);                       % bang ty sai phan
+            T(:,1) = y.';
+            for j = 2:n
+                for i = 1:n-j+1
+                    T(i,j) = (T(i+1,j-1) - T(i,j-1)) / (x(i+j-1) - x(i));
+                end
+            end
+            c = T(1,:);                          % he so Newton
+            p = c(n);                            % khai trien theo Horner
+            for k = n-1:-1:1
+                p = conv(p, [1 -x(k)]);
+                p(end) = p(end) + c(k);
+            end
+            kq.bang = T;
+            kq.p    = p;
+            kq.f    = @(t) app.giaTriNewton(c, x, t);
+            kq.pt   = ['P(x) = ' app.daThucChuoi(p)];
+            kq.ptNewton = app.dangNewton(c, x);
+        end
+
+        function kq = noiSuyLagrange(app, x, y)
+            n = numel(x);
+            p = zeros(1, n);
+            for i = 1:n
+                tu = 1;  mau = 1;
+                for j = [1:i-1, i+1:n]
+                    tu  = conv(tu, [1 -x(j)]);
+                    mau = mau * (x(i) - x(j));
+                end
+                p = p + y(i) * tu / mau;
+            end
+            kq.p  = p;
+            kq.f  = @(t) app.giaTriLagrange(x, y, t);
+            kq.pt = ['P(x) = ' app.daThucChuoi(p)];
+        end
+
+        function v = giaTriNewton(~, c, x, t)
+            n = numel(c);
+            v = c(n) * ones(size(t));
+            for k = n-1:-1:1
+                v = c(k) + (t - x(k)) .* v;
+            end
+        end
+
+        function v = giaTriLagrange(~, x, y, t)
+            n = numel(x);
+            v = zeros(size(t));
+            for i = 1:n
+                L = ones(size(t));
+                for j = [1:i-1, i+1:n]
+                    L = L .* (t - x(j)) / (x(i) - x(j));
+                end
+                v = v + y(i) * L;
+            end
+        end
+
+        function s = dangNewton(~, c, x)
+            s = sprintf('%.4f', c(1));
+            tich = '';
+            for k = 2:numel(c)
+                if x(k-1) < 0
+                    tich = [tich sprintf('(x+%g)', -x(k-1))];
+                else
+                    tich = [tich sprintf('(x-%g)', x(k-1))];
+                end
+                if c(k) < 0, d = ' - '; else, d = ' + '; end
+                s = [s d sprintf('%.4f', abs(c(k))) tich];
+            end
+            s = ['P(x) = ' s];
+        end
+
+        function s = daThucChuoi(~, p)
+            bac = numel(p) - 1;
+            nguong = 1e-10 * max(1, max(abs(p)));
+            s = '';
+            for k = 1:numel(p)
+                a = p(k);  m = bac - k + 1;
+                if abs(a) < nguong, continue; end
+                if isempty(s)
+                    if a < 0, s = '-'; end
+                else
+                    if a < 0, s = [s ' - ']; else, s = [s ' + ']; end
+                end
+                s = [s sprintf('%.4f', abs(a))];
+                if m == 1
+                    s = [s '*x'];
+                elseif m > 1
+                    s = [s sprintf('*x^%d', m)];
+                end
+            end
+            if isempty(s), s = '0'; end
+        end
+
+
+        % =========================================================
+        % Hàm cho TabTichPhan
+        % =========================================================
+        function TPUpdateMode(app)
+            laHam = strcmp(app.TPNguonDropDown.Value,'ham');
+            if laHam
+                app.TPHamPanel.Visible = 'on'; app.TPBangPanel.Visible = 'off';
+            else
+                app.TPHamPanel.Visible = 'off'; app.TPBangPanel.Visible = 'on';
+            end
+            switch app.TPPhuongPhapDropDown.Value
+                case 'hinhthang'
+                    app.TPDieuKienLabel.Text = 'N là số khoảng; hình thang dùng được lưới không đều.';
+                case 'simpson13'
+                    app.TPDieuKienLabel.Text = 'Simpson 1/3: lưới đều, N chẵn (ít nhất 2 khoảng).';
+                case 'simpson38'
+                    app.TPDieuKienLabel.Text = 'Simpson 3/8: lưới đều, N chia hết cho 3.';
+            end
+        end
+
+        function TPClearResult(app, thongBao)
+            app.TPKetQuaEditField.Value = '';
+            app.TPThongTinLabel.Text = 'Kết quả là tích phân có dấu.';
+            cla(app.TPUIAxes);
+            app.TPTrangThaiLabel.Text = thongBao;
+            app.TPTrangThaiLabel.FontColor = [0.18 0.18 0.18];
+        end
+        
+        function I = TPHinhThangXY(app, x, y)
+        % Hinh thang ghep cho bang x,y; chap nhan khoang cach khong deu.
+        [x, y] = TPKiemTraDuLieu(app, x, y);
+        I = sum(diff(x).*(y(1:end-1)/2 + y(2:end)/2));
+        if ~isfinite(I)
+            error('TichPhan:KetQuaKhongHuuHan', 'Ket qua vuot kha nang bieu dien so.');
+        end
+        end
+
+        function I = TPSimpson13XY(app, x, y)
+        % Simpson 1/3 ghep: luoi deu va N chan.
+        [x, y] = TPKiemTraDuLieu(app, x, y);
+        N = numel(x) - 1;
+        if mod(N, 2) ~= 0
+            error('TichPhan:SoKhoangSimpson13', 'Simpson 1/3 yeu cau N chan.');
+        end
+        h = TPKiemTraLuoiDeu(app, x);
+        % Chi so MATLAB bat dau tu 1; nut i le nam o y(2),y(4),...
+        I = (h/3)*(y(1) + y(end) + 4*sum(y(2:2:end-1)) ...
+            + 2*sum(y(3:2:end-2)));
+        if ~isfinite(I)
+            error('TichPhan:KetQuaKhongHuuHan', 'Ket qua vuot kha nang bieu dien so.');
+        end
+        end
+
+        function I = TPSimpson38XY(app, x, y)
+        % Simpson 3/8 ghep: luoi deu va N chia het cho 3.
+        [x, y] = TPKiemTraDuLieu(app, x, y);
+        N = numel(x) - 1;
+        if mod(N, 3) ~= 0
+            error('TichPhan:SoKhoangSimpson38', 'Simpson 3/8 yeu cau N chia het cho 3.');
+        end
+        h = TPKiemTraLuoiDeu(app, x);
+        i = (1:N-1).';
+        w = 3*ones(size(i));
+        w(mod(i,3) == 0) = 2;
+        I = (3*h/8)*(y(1) + y(end) + sum(w.*y(2:end-1)));
+        if ~isfinite(I)
+            error('TichPhan:KetQuaKhongHuuHan', 'Ket qua vuot kha nang bieu dien so.');
+        end
+        end
+
+        function [I, x, y] = TPTichPhanHam(app, f, a, b, N, phuongPhap)
+        % Tich phan ham so bang hinhthang, simpson13 hoac simpson38.
+        if ~(ischar(phuongPhap) || isstring(phuongPhap))
+            error('TichPhan:PhuongPhap', 'Ten phuong phap khong hop le.');
+        end
+        phuongPhap = lower(string(phuongPhap));
+        if ~isscalar(phuongPhap) || ~any(phuongPhap == ["hinhthang","simpson13","simpson38"])
+            error('TichPhan:PhuongPhap', 'Chon hinhthang, simpson13 hoac simpson38.');
+        end
+        N = TPKiemTraN(app, N);
+        if phuongPhap == "simpson13" && mod(N,2) ~= 0
+            error('TichPhan:SoKhoangSimpson13', 'Simpson 1/3 yeu cau N chan.');
+        end
+        if phuongPhap == "simpson38" && mod(N,3) ~= 0
+            error('TichPhan:SoKhoangSimpson38', 'Simpson 3/8 yeu cau N chia het cho 3.');
+        end
+        [x, y, dau] = TPLayMauHam(app, f, a, b, N);
+        if dau == 0
+            I = 0;
+            return
+        end
+        switch phuongPhap
+            case "hinhthang"
+                I = TPHinhThangXY(app, x, y);
+            case "simpson13"
+                I = TPSimpson13XY(app, x, y);
+            case "simpson38"
+                I = TPSimpson38XY(app, x, y);
+        end
+        I = dau*I;
+        end
+
+        function f = TPDocBieuThuc(app, bieuThuc)
+            % Doc bieu thuc mot bien x voi cac phep toan va ham toan hoc da ho tro.
+            if ~(ischar(bieuThuc) || (isstring(bieuThuc) && isscalar(bieuThuc)))
+                error('TichPhan:BieuThuc','Nhap mot bieu thuc theo bien x.');
+            end
+            s = char(bieuThuc);
+            if isempty(strtrim(s)) || numel(s) > 2048
+                error('TichPhan:BieuThuc','Bieu thuc rong hoac qua dai (toi da 2048 ky tu).');
+            end
+            mau = '(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|[A-Za-z][A-Za-z0-9_]*|\.[*/^]|[+*/^()\-]';
+            t = regexp(s,mau,'match');
+            if ~strcmp(strjoin(t,''),regexprep(s,'\s+',''))
+                error('TichPhan:BieuThuc','Bieu thuc co ky tu khong duoc ho tro.');
+            end
+            ham = {'sin','cos','tan','asin','acos','atan','sinh','cosh','tanh', ...
+                'exp','log','log10','sqrt','abs'};
+            canToanHang = true;
+            ngoac = 0;
+            for k = 1:numel(t)
+                a = t{k};
+                if ~isempty(regexp(a,'^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$','once')) ...
+                        || any(strcmp(a,{'x','pi'}))
+                    if ~canToanHang, saiCuPhap(app); end
+                    canToanHang = false;
+                elseif any(strcmp(a,ham))
+                    if ~canToanHang || k == numel(t) || ~strcmp(t{k+1},'(')
+                        saiCuPhap(app);
+                    end
+                elseif strcmp(a,'(')
+                    if ~canToanHang, saiCuPhap(app); end
+                    ngoac = ngoac + 1;
+                elseif strcmp(a,')')
+                    if canToanHang || ngoac == 0, saiCuPhap(app); end
+                    ngoac = ngoac - 1;
+                elseif any(strcmp(a,{'+','-'}))
+                    % Dau don ngoi hoac phep cong/tru.
+                    canToanHang = true;
+                elseif any(strcmp(a,{'*','/','^','.*','./','.^'}))
+                    if canToanHang, saiCuPhap(app); end
+                    canToanHang = true;
+                else
+                    error('TichPhan:BieuThuc','Chi dung bien x, pi va cac ham toan hoc da ho tro.');
+                end
+            end
+            if canToanHang || ngoac ~= 0, saiCuPhap(app); end
+            try
+                f = str2func(['@(x)' strjoin(t,'')]);
+            catch
+                saiCuPhap(app);
+            end
+        end
+    
+        function saiCuPhap(app)
+            error('TichPhan:BieuThuc','Cu phap chua dung. Vi du: x.^3.*sin(x) hoac exp(-x.^2).');
+        end
+    
+            function [x, y] = TPKiemTraDuLieu(app, x, y)
+            % Kiem tra bang du lieu va chuyen x, y thanh vector cot double.
+            if ~isnumeric(x) || ~isnumeric(y) || ~isvector(x) || ~isvector(y) ...
+                    || ~isreal(x) || ~isreal(y)
+                error('TichPhan:DuLieuKhongHopLe', 'x va y phai la vector so thuc.');
+            end
+            if numel(x) ~= numel(y)
+                error('TichPhan:ChieuDuLieu', 'x va y phai co cung so phan tu.');
+            end
+            if numel(x) < 2
+                error('TichPhan:ThieuDiem', 'Can it nhat hai diem du lieu.');
+            end
+            x = double(x(:));
+            y = double(y(:));
+            if any(~isfinite(x)) || any(~isfinite(y))
+                error('TichPhan:DuLieuKhongHopLe', 'Du lieu khong duoc chua NaN hoac Inf.');
+            end
+            if any(diff(x) <= 0)
+                error('TichPhan:ThuTuNut', 'Cac gia tri x phai tang nghiem ngat.');
+            end
+            if ~isfinite(x(end) - x(1))
+                error('TichPhan:KhoangQuaLon', 'Khoang x vuot kha nang bieu dien so.');
+            end
+        end
+
+        function h = TPKiemTraLuoiDeu(app, x)
+            % x da duoc TPKiemTraDuLieu kiem tra va chuyen thanh vector cot.
+            h = (x(end) - x(1))/(numel(x) - 1);
+            % Dung sai gom sai so bieu dien toa do va sai so tuong doi cua buoc.
+            dungSai = 16*eps(max(abs(x))) + 1e-12*abs(h);
+            if dungSai >= 0.01*abs(h)
+                error('TichPhan:LuoiKemPhanGiai', ...
+                    'Buoc luoi qua nho so voi do lon toa do; hay doi goc hoac don vi x.');
+            end
+            if any(abs(diff(x) - h) > dungSai)
+                error('TichPhan:LuoiKhongDeu', 'Simpson ghep yeu cau cac nut x cach deu.');
+            end
+        end
+
+        function N = TPKiemTraN(app, N)
+            % N la tong so khoang con, khong phai so diem.
+            if ~isnumeric(N) || ~isscalar(N) || ~isreal(N) || ~isfinite(N) ...
+                    || N < 1 || N ~= fix(N) || N >= flintmax
+                error('TichPhan:SoKhoangKhongHopLe', 'N phai la so nguyen duong hop le.');
+            end
+            N = double(N);
+        end
+
+        function [x, y, dau] = TPLayMauHam(app, f, a, b, N)
+            % Lay N+1 mau tren luoi tang; dau luu chieu cua tich phan.
+            if ~isa(f, 'function_handle') || ~isscalar(f)
+                error('TichPhan:HamKhongHopLe', 'f phai la mot function handle.');
+            end
+            if ~isnumeric(a) || ~isnumeric(b) || ~isscalar(a) || ~isscalar(b) ...
+                    || ~isreal(a) || ~isreal(b) || ~isfinite(a) || ~isfinite(b)
+                error('TichPhan:CanKhongHopLe', 'Hai can phai la cac so thuc huu han.');
+            end
+            N = TPKiemTraN(app, N);
+            a = double(a);
+            b = double(b);
+            dau = sign(b - a);
+            if a == b
+                x = a;
+                y = [];
+                return
+            end
+            if ~isfinite(b - a)
+                error('TichPhan:KhoangQuaLon', 'Khoang tich phan qua lon.');
+            end
+            x = linspace(min(a,b), max(a,b), N+1).';
+            try
+                % Goi tung nut de ho tro ca ham hang va ham viet theo bien vo huong.
+                y = arrayfun(f, x);
+            catch loi
+                error('TichPhan:KhongTinhDuocHam', 'Khong tinh duoc f(x): %s', loi.message);
+            end
+            if ~isnumeric(y) || ~isreal(y) || any(~isfinite(y))
+                error('TichPhan:GiaTriHam', 'f(x) phai tra ve so thuc huu han tai moi nut.');
+            end
+            [x, y] = TPKiemTraDuLieu(app, x, y);
+        end
+    end
+    
+
+    % Callbacks that handle component events
+    methods (Access = private)
+
+        % Code that executes after component creation
+        function startupFcn(app)
+            app.DataUITable.Data = nan(5, 2);
+            TPUpdateMode(app);
+            appDir = fileparts(mfilename('fullpath'));
+            funcDir = fullfile(appDir, 'functions');
+            if isfolder(funcDir)
+                addpath(funcDir);
+            end
+        end
+
+        % Value changed function: EditFieldFunction
+        function EditFieldFunctionValueChanged(app, event)
+            Excute(app);
+            
+        end
+
+        % Value changed function: EditFieldDistance
+        function EditFieldDistanceValueChanged(app, event)
+            Excute(app);
+            
+        end
+
+        % Value changed function: EditFieldError
+        function EditFieldErrorValueChanged(app, event)
+            Excute(app);
+            
+        end
+
+        % Value changed function: KnobMethod
+        function KnobMethodValueChanged(app, event)
+            Excute(app);
+            
+        end
+
+        % Button pushed function: Button_ThemHang
+        function Button_ThemHangPushed(app, event)
+            app.DataUITable.Data = [app.DataUITable.Data; nan(1, 2)];
+        end
+
+        % Button pushed function: Button_XoaHang
+        function Button_XoaHangPushed(app, event)
+            currentData = app.DataUITable.Data;
+            if size(currentData, 1) > 2 % Giữ lại tối thiểu 2 hàng
+                app.DataUITable.Data = currentData(1:end-1, :);
+            end
+        end
+
+        % Button pushed function: ExcuteButton
+        function ExcuteButtonPushed(app, event)
+            try
+                inputType = app.InputTypeDropDown.Value;
+                method = app.MethodDropDown.Value;   % 'Taylor tiến', 'Taylor lùi', 'Taylor giữa'
+                order = app.OrderDropDown.Value;     % 'O(h)', 'O(h^2)', 'O(h^3)', 'O(h^4)'
+                xi = app.xiEditField.Value;          % Điểm cần tính đạo hàm xi
+
+                if strcmp(inputType, 'Hàm số')
+                    funcStr = vectorize(app.FuncEditField.Value);
+                    f = str2func(['@(x) ' funcStr]);
+                    h = app.hEditField.Value;
+                    
+                    if h <= 0
+                        uialert(app.UIFigure, 'Bước nhảy h phải lớn hơn 0!', 'Lỗi bước nhảy');
+                        return;
+                    end
+                    
+                    % Tạo mảng 9 điểm cách đều quanh xi: từ (xi - 4h) đến (xi + 4h)
+                    x = xi + (-4:4) * h;
+                    y = f(x);
+                    idx = 5; % Tâm xi luôn nằm chính giữa (phần tử thứ 5)
+        
+                else
+                    rawData = app.DataUITable.Data;
+                    cleanData = rawData(~any(isnan(rawData), 2), :);
+                    if size(cleanData, 1) < 2
+                        uialert(app.UIFigure, 'Bảng cần ít nhất 2 điểm dữ liệu!', 'Lỗi dữ liệu');
+                        return;
+                    end
+                    
+                    x = cleanData(:, 1)';
+                    y = cleanData(:, 2)';
+                    h = x(2) - x(1);
+                    
+                    idx = find(abs(x - xi) < 1e-6, 1);
+                    if isempty(idx)
+                        uialert(app.UIFigure, 'Giá trị xi phải nằm trong cột X của bảng!', 'Sai điểm xi');
+                        return;
+                    end
+                end
+        
+                switch method
+                    case 'Taylor tiến'
+                        switch order
+                            case 'O(h)'
+                                if idx + 1 > length(x)
+                                    uialert(app.UIFigure, 'Thiếu 1 điểm phía sau xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (y(idx+1) - y(idx)) / h;
+                                
+                            case 'O(h^2)'
+                                if idx + 2 > length(x)
+                                    uialert(app.UIFigure, 'Thiếu 2 điểm phía sau xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (-y(idx+2) + 4*y(idx+1) - 3*y(idx)) / (2*h);
+                                
+                            case 'O(h^3)'
+                                if idx + 3 > length(x)
+                                    uialert(app.UIFigure, 'Thiếu 3 điểm phía sau xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (2*y(idx+3) - 9*y(idx+2) + 18*y(idx+1) - 11*y(idx)) / (6*h);
+                                
+                            case 'O(h^4)'
+                                if idx + 4 > length(x)
+                                    uialert(app.UIFigure, 'Thiếu 4 điểm phía sau xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (-3*y(idx+4) + 16*y(idx+3) - 36*y(idx+2) + 48*y(idx+1) - 25*y(idx)) / (12*h);
+                        end
+                        
+                    case 'Taylor lùi'
+                        switch order
+                            case 'O(h)'
+                                if idx - 1 < 1
+                                    uialert(app.UIFigure, 'Thiếu 1 điểm phía trước xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (y(idx) - y(idx-1)) / h;
+                                
+                            case 'O(h^2)'
+                                if idx - 2 < 1
+                                    uialert(app.UIFigure, 'Thiếu 2 điểm phía trước xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (3*y(idx) - 4*y(idx-1) + y(idx-2)) / (2*h);
+                                
+                            case 'O(h^3)'
+                                if idx - 3 < 1
+                                    uialert(app.UIFigure, 'Thiếu 3 điểm phía trước xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (11*y(idx) - 18*y(idx-1) + 9*y(idx-2) - 2*y(idx-3)) / (6*h);
+                                
+                            case 'O(h^4)'
+                                if idx - 4 < 1
+                                    uialert(app.UIFigure, 'Thiếu 4 điểm phía trước xi!', 'Thiếu điểm'); return;
+                                end
+                                dy = (25*y(idx) - 48*y(idx-1) + 36*y(idx-2) - 16*y(idx-3) + 3*y(idx-4)) / (12*h);
+                        end
+                        
+                    case 'Taylor giữa'
+                        switch order
+                            case {'O(h)', 'O(h^3)'}
+                                uialert(app.UIFigure, 'Taylor giữa chỉ hỗ trợ bậc chẵn O(h^2) và O(h^4) do tính đối xứng!', 'Thông báo');
+                                return;
+                                
+                            case 'O(h^2)'
+                                if idx - 1 < 1 || idx + 1 > length(x)
+                                    uialert(app.UIFigure, 'Cần có 1 điểm ở mỗi bên xi cho Taylor giữa O(h^2)!', 'Thiếu điểm'); return;
+                                end
+                                dy = (y(idx+1) - y(idx-1)) / (2*h);
+                                
+                            case 'O(h^4)'
+                                if idx - 2 < 1 || idx + 2 > length(x)
+                                    uialert(app.UIFigure, 'Cần có 2 điểm ở mỗi bên xi cho Taylor giữa O(h^4)!', 'Thiếu điểm'); return;
+                                end
+                                dy = (-y(idx+2) + 8*y(idx+1) - 8*y(idx-1) + y(idx-2)) / (12*h);
+                        end
+                end
+        
+                % Hiển thị kết quả đạo hàm f'(xi)
+                app.ResultEditField.Value = num2str(dy, '%.6f');
+                
+            catch ME
+                uialert(app.UIFigure, ['Lỗi tính toán: ' ME.message], 'Thông báo lỗi');
+            end
+        end
+
+        % Callback function
+        function TPNguonDropDownValueChanged(app, event)
+
+        end
+
+        % Value changed function: TPPhuongPhapDropDown
+        function TPPhuongPhapDropDownValueChanged(app, event)
+            TPUpdateMode(app);
+            TPClearResult(app,'Đã đổi phương pháp. Nhấn Tính để cập nhật.');
+        end
+
+        % Value changed function: TPNguonDropDown
+        function TPNguonDropDownValueChanged2(app, event)
+            TPUpdateMode(app);
+            TPClearResult(app,'Đã đổi nguồn dữ liệu. Nhấn Tính để cập nhật.');
+        end
+
+        % Callback function: TPBangDuLieu, TPBieuThucEditField, 
+        % ...and 3 other components
+        function TPBangDuLieuCellEdit(app, event)
+            TPClearResult(app,'Dữ liệu đã đổi. Nhấn Tính để cập nhật.');
+        end
+
+        % Button pushed function: TPThemDongButton
+        function TPThemDongButtonPushed(app, event)
+            app.TPBangDuLieu.Data(end+1,:) = [NaN NaN];
+            TPClearResult(app,'Điền đủ x, y của dòng mới trước khi tính.');
+        end
+
+        % Button pushed function: TPXoaDongButton
+        function TPXoaDongButtonPushed(app, event)
+            if size(app.TPBangDuLieu.Data,1) > 2
+                app.TPBangDuLieu.Data(end,:) = [];
+            end
+            TPClearResult(app,'Bảng đã cập nhật. Nhấn Tính để tính lại.');
+        end
+
+        % Button pushed function: TPTinhButton
+        function TPTinhButtonPushed(app, event)
+            TPClearResult(app,'Đang tính...');
+            try
+                pp = app.TPPhuongPhapDropDown.Value;
+                if strcmp(app.TPNguonDropDown.Value,'ham')
+                    f = TPDocBieuThuc(app, app.TPBieuThucEditField.Value);
+                    N = app.TPNEditField.Value;
+                    if N > 100000
+                        error('TichPhan:GioiHanGiaoDien','Giao diện hỗ trợ N không vượt quá 100000.');
+                    end
+                    [I,x,y] = TPTichPhanHam(app, f,app.TPCanAEditField.Value, ...
+                        app.TPCanBEditField.Value,N,pp);
+                    a = app.TPCanAEditField.Value;
+                    b = app.TPCanBEditField.Value;
+                else
+                    data = app.TPBangDuLieu.Data;
+                    if ~isnumeric(data) || size(data,2) ~= 2
+                        error('TichPhan:BangDuLieu','Bảng phải gồm hai cột số x và y.');
+                    end
+                    x = data(:,1); y = data(:,2);
+                    switch pp
+                        case 'hinhthang', I = TPHinhThangXY(app, x,y);
+                        case 'simpson13', I = TPSimpson13XY(app, x,y);
+                        case 'simpson38', I = TPSimpson38XY(app, x,y);
+                    end
+                    N = numel(x)-1; a = x(1); b = x(end);
+                end
+                app.TPKetQuaEditField.Value = sprintf('%.15g',I);
+                if isempty(y)
+                    app.TPThongTinLabel.Text = 'Hai cận bằng nhau: I = 0, không cần lấy mẫu.';
+                else
+                    plot(app.TPUIAxes,x,y,'o-','LineWidth',1.2,'MarkerSize',4);
+                    grid(app.TPUIAxes,'on');
+                    xlabel(app.TPUIAxes,'x'); ylabel(app.TPUIAxes,'y');
+                    title(app.TPUIAxes,'Các nút tính tích phân');
+                    app.TPThongTinLabel.Text = sprintf('Khoảng [%g, %g] | N = %d | %d điểm',a,b,N,numel(x));
+                end
+                app.TPTrangThaiLabel.Text = 'Đã tính xong. Kết quả I là tích phân có dấu.';
+            catch loi
+                TPClearResult(app,['Không tính được: ' loi.message]);
+                app.TPTrangThaiLabel.FontColor = [0.72 0.12 0.12];
+            end
+        end
+
+        % Button pushed function: TPDatLaiButton
+        function TPDatLaiButtonPushed(app, event)
+            app.TPNguonDropDown.Value = 'ham';
+            app.TPPhuongPhapDropDown.Value = 'hinhthang';
+            app.TPBieuThucEditField.Value = 'x.^3.*sin(x)';
+            app.TPCanAEditField.Value = 0;
+            app.TPCanBEditField.Value = 1;
+            app.TPNEditField.Value = 12;
+            x = (0:6).'/6;
+            app.TPBangDuLieu.Data = [x x.^3];
+            TPUpdateMode(app);
+            TPClearResult(app,'Sẵn sàng. Nhập dữ liệu và nhấn Tính tích phân.');
+        end
+
+        % Button pushed function: CalcBtn
+        function CalcBtnButtonPushed(app, event)
+            try
+                x = parseVec(app.XEdit.Value, 'x');
+                y = parseVec(app.YEdit.Value, 'y');
+                xEval = app.XEvalEdit.Value;
+                method = app.MethodDD.Value;
+
+                if contains(method, 'Tuyến tính')
+                    [yPred, eqStr, R2, modelFunc] = hoiquyTuyenTinh(x, y, xEval);
+                elseif contains(method, 'Hàm mũ')
+                    [yPred, eqStr, R2, modelFunc] = hoiquyHamMu(x, y, xEval);
+                elseif contains(method, 'Mũ e')
+                    [yPred, eqStr, R2, modelFunc] = hoiquyMuE(x, y, xEval);
+                else
+                    [yPred, eqStr, R2, modelFunc] = hoiquyLogarit(x, y, xEval);
+                end
+
+                app.EqOut.Value = eqStr;
+                app.R2Out.Value = sprintf('%.6f', R2);
+                app.ValOut.Value = sprintf('%.6g', yPred);
+
+                xMin = min([x, xEval]);
+                xMax = max([x, xEval]);
+                if contains(method, 'Hàm mũ') || contains(method, 'Logarit')
+                    xMin = max(1e-3, xMin);
+                end
+                xs = linspace(xMin, xMax, 300);
+                ys = modelFunc(xs);
+
+                cla(app.Axes);
+                hold(app.Axes, 'on');
+                plot(app.Axes, xs, ys, 'b-', 'LineWidth', 1.8, 'DisplayName', eqStr);
+                plot(app.Axes, x, y, 'ko', 'MarkerSize', 7, 'MarkerFaceColor', [0.9 0.6 0.1], ...
+                    'DisplayName', 'Dữ liệu thực');
+                plot(app.Axes, xEval, yPred, 'r^', 'MarkerSize', 9, 'MarkerFaceColor', 'r', ...
+                    'DisplayName', sprintf('Dự đoán (%.3g, %.4g)', xEval, yPred));
+                grid(app.Axes, 'on');
+                legend(app.Axes, 'Location', 'best');
+                title(app.Axes, ['Hồi quy: ' method]);
+                xlabel(app.Axes, 'x');
+                ylabel(app.Axes, 'y');
+                hold(app.Axes, 'off');
+            catch ME
+                uialert(app.UIFigure, ME.message, 'Lỗi Hồi quy', 'Icon', 'error');
+            end
+
+            function v = parseVec(vecStr, name)
+                s = strtrim(char(vecStr));
+                if isempty(s)
+                    error('Vui lòng nhập dữ liệu %s.', name);
+                end
+                s = regexprep(s, '^\[|\]$', '');
+                s = strrep(s, ';', ' ');
+                s = strrep(s, ',', ' ');
+                v = str2num(s); %#ok<ST2NM>
+                if isempty(v) || ~isnumeric(v) || any(isnan(v)) || any(isinf(v))
+                    error('Dữ liệu %s không hợp lệ. Hãy nhập các số cách nhau bởi dấu phẩy hoặc khoảng trắng.', name);
+                end
+                v = reshape(double(v), 1, []);
+            end
+
+            function [yPred, eqStr, R2, modelFunc, params] = hoiquyTuyenTinh(x, y, xEval)
+                if length(x) ~= length(y) || length(x) < 2
+                    error('Cần ít nhất 2 cặp dữ liệu (x, y) có cùng độ dài.');
+                end
+                xm = mean(x);
+                ym = mean(y);
+                denom = sum((x - xm).^2);
+                if denom == 0
+                    error('Các giá trị x không thể giống nhau hoàn toàn.');
+                end
+                a1 = sum((x - xm) .* (y - ym)) / denom;
+                a0 = ym - a1 * xm;
+                modelFunc = @(xq) a1 .* xq + a0;
+                yFit = modelFunc(x);
+                ssRes = sum((y - yFit).^2);
+                ssTot = sum((y - ym).^2);
+                if ssTot == 0
+                    R2 = 1;
+                else
+                    R2 = 1 - ssRes / ssTot;
+                end
+                params = [a1, a0];
+                if a0 >= 0
+                    eqStr = sprintf('y = %.4g*x + %.4g', a1, a0);
+                else
+                    eqStr = sprintf('y = %.4g*x - %.4g', a1, abs(a0));
+                end
+                if ~isempty(xEval)
+                    yPred = modelFunc(xEval);
+                else
+                    yPred = [];
+                end
+            end
+
+            function [yPred, eqStr, R2, modelFunc] = hoiquyHamMu(x, y, xEval)
+                if length(x) ~= length(y) || length(x) < 2
+                    error('Cần ít nhất 2 cặp dữ liệu (x, y) có cùng độ dài.');
+                end
+                if any(x <= 0) || any(y <= 0)
+                    error('Hồi quy hàm mũ y = a*x^b yêu cầu tất cả x > 0 và y > 0.');
+                end
+                [~, ~, ~, ~, linParams] = hoiquyTuyenTinh(log(x), log(y), []);
+                b = linParams(1);
+                a = exp(linParams(2));
+                modelFunc = @(xq) a .* (xq .^ b);
+                yFit = modelFunc(x);
+                ssRes = sum((y - yFit).^2);
+                ssTot = sum((y - mean(y)).^2);
+                if ssTot == 0
+                    R2 = 1;
+                else
+                    R2 = 1 - ssRes / ssTot;
+                end
+                eqStr = sprintf('y = %.4g * x^(%.4g)', a, b);
+                yPred = modelFunc(xEval);
+            end
+
+            function [yPred, eqStr, R2, modelFunc] = hoiquyMuE(x, y, xEval)
+                if length(x) ~= length(y) || length(x) < 2
+                    error('Cần ít nhất 2 cặp dữ liệu (x, y) có cùng độ dài.');
+                end
+                if any(y <= 0)
+                    error('Hồi quy mũ e (y = a*e^(bx)) yêu cầu tất cả y > 0.');
+                end
+                [~, ~, ~, ~, linParams] = hoiquyTuyenTinh(x, log(y), []);
+                b = linParams(1);
+                a = exp(linParams(2));
+                modelFunc = @(xq) a .* exp(b .* xq);
+                yFit = modelFunc(x);
+                ssRes = sum((y - yFit).^2);
+                ssTot = sum((y - mean(y)).^2);
+                if ssTot == 0
+                    R2 = 1;
+                else
+                    R2 = 1 - ssRes / ssTot;
+                end
+                eqStr = sprintf('y = %.4g * e^(%.4g*x)', a, b);
+                yPred = modelFunc(xEval);
+            end
+
+            function [yPred, eqStr, R2, modelFunc] = hoiquyLogarit(x, y, xEval)
+                if length(x) ~= length(y) || length(x) < 2
+                    error('Cần ít nhất 2 cặp dữ liệu (x, y) có cùng độ dài.');
+                end
+                if any(x <= 0)
+                    error('Hồi quy logarit y = a + b*ln(x) yêu cầu tất cả x > 0.');
+                end
+                [~, ~, ~, ~, linParams] = hoiquyTuyenTinh(log(x), y, []);
+                b = linParams(1);
+                a = linParams(2);
+                modelFunc = @(xq) a + b .* log(xq);
+                yFit = modelFunc(x);
+                ssRes = sum((y - yFit).^2);
+                ssTot = sum((y - mean(y)).^2);
+                if ssTot == 0
+                    R2 = 1;
+                else
+                    R2 = 1 - ssRes / ssTot;
+                end
+                if b >= 0
+                    eqStr = sprintf('y = %.4g + %.4g*ln(x)', a, b);
+                else
+                    eqStr = sprintf('y = %.4g - %.4g*ln(x)', a, abs(b));
+                end
+                yPred = modelFunc(xEval);
+            end
+        end
+
+        % Button pushed function: ClearBtn
+        function ClearBtnButtonPushed(app, event)
+            app.EqOut.Value = '';
+            app.R2Out.Value = '';
+            app.ValOut.Value = '';
+            cla(app.Axes);
+        end
+
+        % Button pushed function: SampleBtn
+        function SampleBtnButtonPushed(app, event)
+            method = app.MethodDD.Value;
+            if contains(method, 'Tuyến tính')
+                app.XEdit.Value = '1, 2, 3, 4, 5';
+                app.YEdit.Value = '2.1, 4.0, 5.9, 8.2, 9.8';
+                app.XEvalEdit.Value = 6;
+            elseif contains(method, 'Hàm mũ')
+                app.XEdit.Value = '1, 2, 3, 4, 5';
+                app.YEdit.Value = '2.0, 7.9, 18.1, 31.8, 50.2';
+                app.XEvalEdit.Value = 6;
+            elseif contains(method, 'Mũ e')
+                app.XEdit.Value = '0, 1, 2, 3, 4';
+                app.YEdit.Value = '1.5, 2.5, 4.1, 6.7, 11.0';
+                app.XEvalEdit.Value = 5;
+            else
+                app.XEdit.Value = '1, 2, 3, 4, 5';
+                app.YEdit.Value = '1.0, 2.4, 3.2, 3.8, 4.2';
+                app.XEvalEdit.Value = 6;
+            end
+            app.onCalc();
+        end
+
+        % Button pushed function: TimDaThucButton
+        function TimDaThucButtonPushed(app, event)
+            try
+                app.DuLieuX = app.docVector(app.XEditField.Value);
+                app.DuLieuY = app.docVector(app.YEditField.Value);
+                pp = app.phuongPhapDangChon();
+                app.KetQua = app.noiSuy(pp, app.DuLieuX, app.DuLieuY);
+                dong = {sprintf('Phương pháp: %s (bậc ≤ %d)', pp, numel(app.DuLieuX)-1), ...
+                    app.KetQua.pt};
+                if strcmp(pp, 'Newton')
+                    dong = [dong, {'Dạng Newton:', app.KetQua.ptNewton}];
+                    app.hienBangTSP(app.KetQua.bang);
+                else
+                    app.BangTSPTable.Data = [];
+                    app.BangTSPTable.ColumnName = {};
+                end
+                app.DaThucTextArea.Value = dong;
+                app.KetQuaEditField.Value = '';
+                app.veDoThi([]);
+            catch loi
+                app.KetQua = [];
+                uialert(app.UIFigure, loi.message, 'Lỗi dữ liệu');
+            end
+        end
+
+        % Button pushed function: NoiSuyButton
+        function NoiSuyButtonPushed(app, event)
+            if isempty(app.KetQua)
+                uialert(app.UIFigure, 'Bấm "Tìm đa thức nội suy" trước nha.', 'Chưa có đa thức');
+                return
+            end
+            xc = app.XCanTinhEditField.Value;
+            yc = app.KetQua.f(xc);
+            ghichu = '';
+            if xc < min(app.DuLieuX) || xc > max(app.DuLieuX)
+                ghichu = '  (ngoại suy, sai số có thể lớn)';
+            end
+            app.KetQuaEditField.Value = sprintf('P(%g) = %.6f%s', xc, yc, ghichu);
+            app.veDoThi([xc yc]);
+        end
+
+        % Selection changed function: PhuongPhapGroup
+        function PhuongPhapGroupSelectionChanged(app, event)
+            app.KetQua = [];
+            app.DaThucTextArea.Value = '';
+            app.KetQuaEditField.Value = '';
+            app.BangTSPTable.Data = [];
+            cla(app.DoThiAxes);
+        end
+    end
+
+    % Component initialization
+    methods (Access = private)
+
+        % Create UIFigure and components
+        function createComponents(app)
+
+            % Create UIFigure and hide until all components are created
+            app.UIFigure = uifigure('Visible', 'off');
+            app.UIFigure.Position = [99.8514851485149 99.8514851485149 951 614];
+            app.UIFigure.Name = 'MATLAB App';
+
+            % Create TabGroup
+            app.TabGroup = uitabgroup(app.UIFigure);
+            app.TabGroup.Position = [1 1 951 614];
+
+            % Create TabTimNghiem
+            app.TabTimNghiem = uitab(app.TabGroup);
+            app.TabTimNghiem.Title = 'TabTimNghiem';
+
+            % Create UIAxes1
+            app.UIAxes1 = uiaxes(app.TabTimNghiem);
+            title(app.UIAxes1, 'Display Function')
+            xlabel(app.UIAxes1, 'X')
+            ylabel(app.UIAxes1, 'Y')
+            zlabel(app.UIAxes1, 'Z')
+            app.UIAxes1.Position = [414 248 467 290];
+
+            % Create EditFieldFunctionLabel
+            app.EditFieldFunctionLabel = uilabel(app.TabTimNghiem);
+            app.EditFieldFunctionLabel.HorizontalAlignment = 'right';
+            app.EditFieldFunctionLabel.Position = [61 486 188 22];
+            app.EditFieldFunctionLabel.Text = 'Hàm số fx (nhập gx đối với pp lặp)';
+
+            % Create EditFieldFunction
+            app.EditFieldFunction = uieditfield(app.TabTimNghiem, 'text');
+            app.EditFieldFunction.ValueChangedFcn = createCallbackFcn(app, @EditFieldFunctionValueChanged, true);
+            app.EditFieldFunction.Position = [264 486 100 22];
+
+            % Create EditFieldDistanceLabel
+            app.EditFieldDistanceLabel = uilabel(app.TabTimNghiem);
+            app.EditFieldDistanceLabel.HorizontalAlignment = 'right';
+            app.EditFieldDistanceLabel.Position = [61 430 161 22];
+            app.EditFieldDistanceLabel.Text = 'Khoảng phân ly (Ví dụ: [1, 2])';
+
+            % Create EditFieldDistance
+            app.EditFieldDistance = uieditfield(app.TabTimNghiem, 'text');
+            app.EditFieldDistance.ValueChangedFcn = createCallbackFcn(app, @EditFieldDistanceValueChanged, true);
+            app.EditFieldDistance.Position = [264 430 100 22];
+
+            % Create EditFieldErrorLabel
+            app.EditFieldErrorLabel = uilabel(app.TabTimNghiem);
+            app.EditFieldErrorLabel.HorizontalAlignment = 'right';
+            app.EditFieldErrorLabel.Position = [61 372 91 22];
+            app.EditFieldErrorLabel.Text = 'Sai số cho phép';
+
+            % Create EditFieldError
+            app.EditFieldError = uieditfield(app.TabTimNghiem, 'numeric');
+            app.EditFieldError.ValueChangedFcn = createCallbackFcn(app, @EditFieldErrorValueChanged, true);
+            app.EditFieldError.Position = [264 372 100 22];
+
+            % Create EditFieldLoopLabel
+            app.EditFieldLoopLabel = uilabel(app.TabTimNghiem);
+            app.EditFieldLoopLabel.HorizontalAlignment = 'right';
+            app.EditFieldLoopLabel.Position = [666 196 68 22];
+            app.EditFieldLoopLabel.Text = 'Số vòng lặp';
+
+            % Create EditFieldLoop
+            app.EditFieldLoop = uieditfield(app.TabTimNghiem, 'numeric');
+            app.EditFieldLoop.Position = [781 196 100 22];
+
+            % Create KnobMethodLabel
+            app.KnobMethodLabel = uilabel(app.TabTimNghiem);
+            app.KnobMethodLabel.HorizontalAlignment = 'center';
+            app.KnobMethodLabel.Position = [146 207 108 22];
+            app.KnobMethodLabel.Text = 'Phương pháp xử lý';
+
+            % Create KnobMethod
+            app.KnobMethod = uiknob(app.TabTimNghiem, 'discrete');
+            app.KnobMethod.Items = {'Bisection', 'FixedPoint', 'Newton', 'Secant'};
+            app.KnobMethod.ValueChangedFcn = createCallbackFcn(app, @KnobMethodValueChanged, true);
+            app.KnobMethod.Position = [170 244 60 60];
+            app.KnobMethod.Value = 'Bisection';
+
+            % Create LabelErrorReport
+            app.LabelErrorReport = uilabel(app.TabTimNghiem);
+            app.LabelErrorReport.BackgroundColor = [1 1 1];
+            app.LabelErrorReport.HorizontalAlignment = 'center';
+            app.LabelErrorReport.FontSize = 18;
+            app.LabelErrorReport.FontWeight = 'bold';
+            app.LabelErrorReport.FontColor = [1 0 0];
+            app.LabelErrorReport.Position = [87 73 541 96];
+            app.LabelErrorReport.Text = 'Khu vực báo cáo lỗi';
+
+            % Create EditFieldRootLabel
+            app.EditFieldRootLabel = uilabel(app.TabTimNghiem);
+            app.EditFieldRootLabel.HorizontalAlignment = 'right';
+            app.EditFieldRootLabel.Position = [666 147 100 22];
+            app.EditFieldRootLabel.Text = 'Nghiệm gần đúng';
+
+            % Create EditFieldRoot
+            app.EditFieldRoot = uieditfield(app.TabTimNghiem, 'text');
+            app.EditFieldRoot.Position = [781 147 100 22];
+
+            % Create TabNoiSuy
+            app.TabNoiSuy = uitab(app.TabGroup);
+            app.TabNoiSuy.Title = 'TabNoiSuy';
+
+            % Create DoThiAxes
+            app.DoThiAxes = uiaxes(app.TabNoiSuy);
+            title(app.DoThiAxes, 'Hàm số nội suy và dữ liệu thực')
+            xlabel(app.DoThiAxes, 'x')
+            ylabel(app.DoThiAxes, 'y')
+            zlabel(app.DoThiAxes, 'z')
+            app.DoThiAxes.FontName = 'Times New Roman';
+            app.DoThiAxes.FontSize = 14;
+            app.DoThiAxes.Position = [366 74 573 509];
+
+            % Create PhuongPhapGroup
+            app.PhuongPhapGroup = uibuttongroup(app.TabNoiSuy);
+            app.PhuongPhapGroup.SelectionChangedFcn = createCallbackFcn(app, @PhuongPhapGroupSelectionChanged, true);
+            app.PhuongPhapGroup.Title = 'Chọn phương pháp nội suy';
+            app.PhuongPhapGroup.FontName = 'Times New Roman';
+            app.PhuongPhapGroup.FontWeight = 'bold';
+            app.PhuongPhapGroup.FontSize = 14;
+            app.PhuongPhapGroup.Position = [8 418 341 74];
+
+            % Create NewtonButton
+            app.NewtonButton = uiradiobutton(app.PhuongPhapGroup);
+            app.NewtonButton.Text = 'Nội suy Newton';
+            app.NewtonButton.FontName = 'Times New Roman';
+            app.NewtonButton.FontSize = 14;
+            app.NewtonButton.Position = [11 25 113 22];
+            app.NewtonButton.Value = true;
+
+            % Create LagrangeButton
+            app.LagrangeButton = uiradiobutton(app.PhuongPhapGroup);
+            app.LagrangeButton.Text = 'Nội suy Lagrange';
+            app.LagrangeButton.FontName = 'Times New Roman';
+            app.LagrangeButton.FontSize = 14;
+            app.LagrangeButton.Position = [11 3 122 22];
+
+            % Create TimDaThucButton
+            app.TimDaThucButton = uibutton(app.TabNoiSuy, 'push');
+            app.TimDaThucButton.ButtonPushedFcn = createCallbackFcn(app, @TimDaThucButtonPushed, true);
+            app.TimDaThucButton.WordWrap = 'on';
+            app.TimDaThucButton.BackgroundColor = [1 0.7098 0.7098];
+            app.TimDaThucButton.FontName = 'Times New Roman';
+            app.TimDaThucButton.FontSize = 14;
+            app.TimDaThucButton.FontWeight = 'bold';
+            app.TimDaThucButton.Position = [8 378 341 31];
+            app.TimDaThucButton.Text = 'Tìm đa thức nội suy';
+
+            % Create NoiSuyButton
+            app.NoiSuyButton = uibutton(app.TabNoiSuy, 'push');
+            app.NoiSuyButton.ButtonPushedFcn = createCallbackFcn(app, @NoiSuyButtonPushed, true);
+            app.NoiSuyButton.BackgroundColor = [0.2667 0.9882 0.4118];
+            app.NoiSuyButton.FontName = 'Times New Roman';
+            app.NoiSuyButton.FontSize = 14;
+            app.NoiSuyButton.FontWeight = 'bold';
+            app.NoiSuyButton.Position = [264 189 85 27];
+            app.NoiSuyButton.Text = 'Nội suy';
+
+            % Create BangTSPTable
+            app.BangTSPTable = uitable(app.TabNoiSuy);
+            app.BangTSPTable.ColumnName = {'x'; 'y'; 'TSP 1'; 'TSP 2'; 'TSP 3'};
+            app.BangTSPTable.RowName = {};
+            app.BangTSPTable.FontName = 'Times New Roman';
+            app.BangTSPTable.FontSize = 14;
+            app.BangTSPTable.Position = [8 8 341 151];
+
+            % Create BangLabel
+            app.BangLabel = uilabel(app.TabNoiSuy);
+            app.BangLabel.FontName = 'Times New Roman';
+            app.BangLabel.FontSize = 14;
+            app.BangLabel.FontWeight = 'bold';
+            app.BangLabel.Position = [8 158 341 22];
+            app.BangLabel.Text = 'Bảng tỷ sai phân (Newton): ';
+
+            % Create XEditFieldLabel
+            app.XEditFieldLabel = uilabel(app.TabNoiSuy);
+            app.XEditFieldLabel.HorizontalAlignment = 'right';
+            app.XEditFieldLabel.FontName = 'Times New Roman';
+            app.XEditFieldLabel.FontSize = 14;
+            app.XEditFieldLabel.FontWeight = 'bold';
+            app.XEditFieldLabel.Position = [8 554 93 22];
+            app.XEditFieldLabel.Text = 'Nhập dữ liệu x';
+
+            % Create XEditField
+            app.XEditField = uieditfield(app.TabNoiSuy, 'text');
+            app.XEditField.FontName = 'Times New Roman';
+            app.XEditField.FontSize = 14;
+            app.XEditField.FontWeight = 'bold';
+            app.XEditField.Position = [116 548 233 35];
+
+            % Create XEditFieldLabel_2
+            app.XEditFieldLabel_2 = uilabel(app.TabNoiSuy);
+            app.XEditFieldLabel_2.HorizontalAlignment = 'right';
+            app.XEditFieldLabel_2.FontName = 'Times New Roman';
+            app.XEditFieldLabel_2.FontSize = 14;
+            app.XEditFieldLabel_2.FontWeight = 'bold';
+            app.XEditFieldLabel_2.Position = [8 507 93 22];
+            app.XEditFieldLabel_2.Text = 'Nhập dữ liệu y';
+
+            % Create YEditField
+            app.YEditField = uieditfield(app.TabNoiSuy, 'text');
+            app.YEditField.FontName = 'Times New Roman';
+            app.YEditField.FontSize = 14;
+            app.YEditField.FontWeight = 'bold';
+            app.YEditField.Position = [116 501 233 35];
+
+            % Create DaThucTextAreaLabel
+            app.DaThucTextAreaLabel = uilabel(app.TabNoiSuy);
+            app.DaThucTextAreaLabel.HorizontalAlignment = 'center';
+            app.DaThucTextAreaLabel.WordWrap = 'on';
+            app.DaThucTextAreaLabel.FontName = 'Times New Roman';
+            app.DaThucTextAreaLabel.FontSize = 14;
+            app.DaThucTextAreaLabel.FontWeight = 'bold';
+            app.DaThucTextAreaLabel.Position = [43 347 270 23];
+            app.DaThucTextAreaLabel.Text = 'Kết quả đa thức nội suy';
+
+            % Create DaThucTextArea
+            app.DaThucTextArea = uitextarea(app.TabNoiSuy);
+            app.DaThucTextArea.Editable = 'off';
+            app.DaThucTextArea.FontName = 'Times New Roman';
+            app.DaThucTextArea.FontSize = 14;
+            app.DaThucTextArea.Position = [8 228 341 116];
+
+            % Create XCanTinhEditFieldLabel
+            app.XCanTinhEditFieldLabel = uilabel(app.TabNoiSuy);
+            app.XCanTinhEditFieldLabel.HorizontalAlignment = 'center';
+            app.XCanTinhEditFieldLabel.WordWrap = 'on';
+            app.XCanTinhEditFieldLabel.FontName = 'Times New Roman';
+            app.XCanTinhEditFieldLabel.FontSize = 14;
+            app.XCanTinhEditFieldLabel.FontWeight = 'bold';
+            app.XCanTinhEditFieldLabel.Position = [8 189 171 27];
+            app.XCanTinhEditFieldLabel.Text = 'Nhập giá trị cần nội suy x =';
+
+            % Create XCanTinhEditField
+            app.XCanTinhEditField = uieditfield(app.TabNoiSuy, 'numeric');
+            app.XCanTinhEditField.FontName = 'Times New Roman';
+            app.XCanTinhEditField.FontSize = 14;
+            app.XCanTinhEditField.Position = [178 189 79 27];
+
+            % Create KetQuaEditFieldLabel
+            app.KetQuaEditFieldLabel = uilabel(app.TabNoiSuy);
+            app.KetQuaEditFieldLabel.FontName = 'Times New Roman';
+            app.KetQuaEditFieldLabel.FontSize = 18;
+            app.KetQuaEditFieldLabel.FontWeight = 'bold';
+            app.KetQuaEditFieldLabel.Position = [366 19 132 47];
+            app.KetQuaEditFieldLabel.Text = 'Kết quả nội suy:';
+
+            % Create KetQuaEditField
+            app.KetQuaEditField = uieditfield(app.TabNoiSuy, 'text');
+            app.KetQuaEditField.Editable = 'off';
+            app.KetQuaEditField.HorizontalAlignment = 'center';
+            app.KetQuaEditField.Position = [501 19 437 47];
+
+            % Create TabHoiQuy
+            app.TabHoiQuy = uitab(app.TabGroup);
+            app.TabHoiQuy.Title = 'TabHoiQuy';
+
+            % Create MainGrid
+            app.MainGrid = uigridlayout(app.TabHoiQuy);
+            app.MainGrid.ColumnWidth = {330, '1x'};
+            app.MainGrid.RowHeight = {'1x'};
+            app.MainGrid.ColumnSpacing = 12;
+            app.MainGrid.Padding = [12 12 12 12];
+
+            % Create InputPanel
+            app.InputPanel = uipanel(app.MainGrid);
+            app.InputPanel.Title = 'Thông số Hồi quy';
+            app.InputPanel.BackgroundColor = [1 1 1];
+            app.InputPanel.Layout.Row = 1;
+            app.InputPanel.Layout.Column = 1;
+            app.InputPanel.FontWeight = 'bold';
+
+            % Create InputGrid
+            app.InputGrid = uigridlayout(app.InputPanel);
+            app.InputGrid.ColumnWidth = {130, '1x'};
+            app.InputGrid.RowHeight = {30, 30, 30, 30, '1x', 36, 36};
+
+            % Create Label_2
+            app.Label_2 = uilabel(app.InputGrid);
+            app.Label_2.Layout.Row = 1;
+            app.Label_2.Layout.Column = 1;
+            app.Label_2.Text = 'Dữ liệu x:';
+
+            % Create XEdit
+            app.XEdit = uieditfield(app.InputGrid, 'text');
+            app.XEdit.Layout.Row = 1;
+            app.XEdit.Layout.Column = 2;
+            app.XEdit.Value = '1, 2, 3, 4, 5';
+
+            % Create Label_3
+            app.Label_3 = uilabel(app.InputGrid);
+            app.Label_3.Layout.Row = 2;
+            app.Label_3.Layout.Column = 1;
+            app.Label_3.Text = 'Dữ liệu y:';
+
+            % Create YEdit
+            app.YEdit = uieditfield(app.InputGrid, 'text');
+            app.YEdit.Layout.Row = 2;
+            app.YEdit.Layout.Column = 2;
+            app.YEdit.Value = '2.1, 4.0, 5.9, 8.2, 9.8';
+
+            % Create Label_4
+            app.Label_4 = uilabel(app.InputGrid);
+            app.Label_4.Layout.Row = 3;
+            app.Label_4.Layout.Column = 1;
+            app.Label_4.Text = 'Phương pháp:';
+
+            % Create MethodDD
+            app.MethodDD = uidropdown(app.InputGrid);
+            app.MethodDD.Items = {'Tuyến tính (y = a1*x + a0)', 'Hàm mũ (y = a*x^b)', 'Mũ e (y = a*e^(bx))', 'Logarit (y = a + b*ln(x))'};
+            app.MethodDD.Layout.Row = 3;
+            app.MethodDD.Layout.Column = 2;
+            app.MethodDD.Value = 'Tuyến tính (y = a1*x + a0)';
+
+            % Create Label_5
+            app.Label_5 = uilabel(app.InputGrid);
+            app.Label_5.Layout.Row = 4;
+            app.Label_5.Layout.Column = 1;
+            app.Label_5.Text = 'Giá trị dự đoán x*:';
+
+            % Create XEvalEdit
+            app.XEvalEdit = uieditfield(app.InputGrid, 'numeric');
+            app.XEvalEdit.Layout.Row = 4;
+            app.XEvalEdit.Layout.Column = 2;
+            app.XEvalEdit.Value = 6;
+
+            % Create CalcBtn
+            app.CalcBtn = uibutton(app.InputGrid, 'push');
+            app.CalcBtn.ButtonPushedFcn = createCallbackFcn(app, @CalcBtnButtonPushed, true);
+            app.CalcBtn.BackgroundColor = [0.11 0.45 0.85];
+            app.CalcBtn.FontWeight = 'bold';
+            app.CalcBtn.FontColor = [1 1 1];
+            app.CalcBtn.Layout.Row = 6;
+            app.CalcBtn.Layout.Column = [1 2];
+            app.CalcBtn.Text = 'Tính hồi quy';
+
+            % Create SampleBtn
+            app.SampleBtn = uibutton(app.InputGrid, 'push');
+            app.SampleBtn.ButtonPushedFcn = createCallbackFcn(app, @SampleBtnButtonPushed, true);
+            app.SampleBtn.Layout.Row = 7;
+            app.SampleBtn.Layout.Column = 1;
+            app.SampleBtn.Text = 'Dữ liệu mẫu';
+
+            % Create ClearBtn
+            app.ClearBtn = uibutton(app.InputGrid, 'push');
+            app.ClearBtn.ButtonPushedFcn = createCallbackFcn(app, @ClearBtnButtonPushed, true);
+            app.ClearBtn.Layout.Row = 7;
+            app.ClearBtn.Layout.Column = 2;
+            app.ClearBtn.Text = 'Xóa';
+
+            % Create RightGrid
+            app.RightGrid = uigridlayout(app.MainGrid);
+            app.RightGrid.ColumnWidth = {'1x'};
+            app.RightGrid.RowHeight = {'1x', 110};
+            app.RightGrid.Padding = [0 0 0 0];
+            app.RightGrid.Layout.Row = 1;
+            app.RightGrid.Layout.Column = 2;
+
+            % Create Axes
+            app.Axes = uiaxes(app.RightGrid);
+            title(app.Axes, 'Đồ thị hàm hồi quy và dữ liệu thực')
+            app.Axes.Layout.Row = 1;
+            app.Axes.Layout.Column = 1;
+
+            % Create ResPanel
+            app.ResPanel = uipanel(app.RightGrid);
+            app.ResPanel.Title = 'Kết quả Hồi quy';
+            app.ResPanel.BackgroundColor = [1 1 1];
+            app.ResPanel.Layout.Row = 2;
+            app.ResPanel.Layout.Column = 1;
+            app.ResPanel.FontWeight = 'bold';
+
+            % Create ResGrid
+            app.ResGrid = uigridlayout(app.ResPanel);
+            app.ResGrid.ColumnWidth = {135, '1x', 80, 120};
+            app.ResGrid.Padding = [8 8 8 8];
+
+            % Create Label_7
+            app.Label_7 = uilabel(app.ResGrid);
+            app.Label_7.FontWeight = 'bold';
+            app.Label_7.Layout.Row = 1;
+            app.Label_7.Layout.Column = 1;
+            app.Label_7.Text = 'Phương trình:';
+
+            % Create EqOut
+            app.EqOut = uieditfield(app.ResGrid, 'text');
+            app.EqOut.Editable = 'off';
+            app.EqOut.FontWeight = 'bold';
+            app.EqOut.Layout.Row = 1;
+            app.EqOut.Layout.Column = 2;
+
+            % Create Label_8
+            app.Label_8 = uilabel(app.ResGrid);
+            app.Label_8.Layout.Row = 1;
+            app.Label_8.Layout.Column = 3;
+            app.Label_8.Text = 'Hệ số R²:';
+
+            % Create R2Out
+            app.R2Out = uieditfield(app.ResGrid, 'text');
+            app.R2Out.Editable = 'off';
+            app.R2Out.Layout.Row = 1;
+            app.R2Out.Layout.Column = 4;
+
+            % Create Label_9
+            app.Label_9 = uilabel(app.ResGrid);
+            app.Label_9.FontWeight = 'bold';
+            app.Label_9.Layout.Row = 2;
+            app.Label_9.Layout.Column = 1;
+            app.Label_9.Text = 'Kết quả dự đoán:';
+
+            % Create ValOut
+            app.ValOut = uieditfield(app.ResGrid, 'text');
+            app.ValOut.Editable = 'off';
+            app.ValOut.FontWeight = 'bold';
+            app.ValOut.Layout.Row = 2;
+            app.ValOut.Layout.Column = [2 4];
+
+            % Create TabDaoHam
+            app.TabDaoHam = uitab(app.TabGroup);
+            app.TabDaoHam.Title = 'TabDaoHam';
+
+            % Create DataUITable
+            app.DataUITable = uitable(app.TabDaoHam);
+            app.DataUITable.ColumnName = {'X'; 'Y'};
+            app.DataUITable.RowName = {};
+            app.DataUITable.ColumnEditable = true;
+            app.DataUITable.Position = [101 259 418 251];
+
+            % Create Button_ThemHang
+            app.Button_ThemHang = uibutton(app.TabDaoHam, 'push');
+            app.Button_ThemHang.ButtonPushedFcn = createCallbackFcn(app, @Button_ThemHangPushed, true);
+            app.Button_ThemHang.Position = [101 216 100 23];
+            app.Button_ThemHang.Text = 'Thêm hàng';
+
+            % Create Button_XoaHang
+            app.Button_XoaHang = uibutton(app.TabDaoHam, 'push');
+            app.Button_XoaHang.ButtonPushedFcn = createCallbackFcn(app, @Button_XoaHangPushed, true);
+            app.Button_XoaHang.Position = [215 216 100 23];
+            app.Button_XoaHang.Text = 'Xóa hàng';
+
+            % Create InputTypeDropDownLabel
+            app.InputTypeDropDownLabel = uilabel(app.TabDaoHam);
+            app.InputTypeDropDownLabel.HorizontalAlignment = 'right';
+            app.InputTypeDropDownLabel.Position = [101 150 119 22];
+            app.InputTypeDropDownLabel.Text = 'Chọn kiểu nhập Input';
+
+            % Create InputTypeDropDown
+            app.InputTypeDropDown = uidropdown(app.TabDaoHam);
+            app.InputTypeDropDown.Items = {'Bảng dữ liệu', 'Hàm số'};
+            app.InputTypeDropDown.Position = [235 150 100 22];
+            app.InputTypeDropDown.Value = 'Bảng dữ liệu';
+
+            % Create MethodDropDownLabel
+            app.MethodDropDownLabel = uilabel(app.TabDaoHam);
+            app.MethodDropDownLabel.HorizontalAlignment = 'right';
+            app.MethodDropDownLabel.Position = [101 107 110 22];
+            app.MethodDropDownLabel.Text = 'Chọn phương pháp';
+
+            % Create MethodDropDown
+            app.MethodDropDown = uidropdown(app.TabDaoHam);
+            app.MethodDropDown.Items = {'Taylor tiến', 'Taylor giữa', 'Taylor lùi'};
+            app.MethodDropDown.Position = [235 107 100 22];
+            app.MethodDropDown.Value = 'Taylor tiến';
+
+            % Create FuncEditFieldLabel
+            app.FuncEditFieldLabel = uilabel(app.TabDaoHam);
+            app.FuncEditFieldLabel.HorizontalAlignment = 'right';
+            app.FuncEditFieldLabel.Position = [655 438 76 22];
+            app.FuncEditFieldLabel.Text = 'Nhập hàm số';
+
+            % Create FuncEditField
+            app.FuncEditField = uieditfield(app.TabDaoHam, 'text');
+            app.FuncEditField.Position = [746 438 100 22];
+            app.FuncEditField.Value = 'x^2';
+
+            % Create hEditFieldLabel
+            app.hEditFieldLabel = uilabel(app.TabDaoHam);
+            app.hEditFieldLabel.HorizontalAlignment = 'right';
+            app.hEditFieldLabel.Position = [655 393 44 22];
+            app.hEditFieldLabel.Text = 'Nhập h';
+
+            % Create hEditField
+            app.hEditField = uieditfield(app.TabDaoHam, 'numeric');
+            app.hEditField.Position = [746 393 100 22];
+
+            % Create ResultEditFieldLabel
+            app.ResultEditFieldLabel = uilabel(app.TabDaoHam);
+            app.ResultEditFieldLabel.HorizontalAlignment = 'right';
+            app.ResultEditFieldLabel.FontSize = 24;
+            app.ResultEditFieldLabel.Position = [573 187 88 31];
+            app.ResultEditFieldLabel.Text = 'Kết quả';
+
+            % Create ResultEditField
+            app.ResultEditField = uieditfield(app.TabDaoHam, 'text');
+            app.ResultEditField.FontSize = 24;
+            app.ResultEditField.Position = [676 183 136 35];
+
+            % Create ExcuteButton
+            app.ExcuteButton = uibutton(app.TabDaoHam, 'push');
+            app.ExcuteButton.ButtonPushedFcn = createCallbackFcn(app, @ExcuteButtonPushed, true);
+            app.ExcuteButton.FontSize = 36;
+            app.ExcuteButton.Position = [572 87 242 86];
+            app.ExcuteButton.Text = 'Thực thi';
+
+            % Create OrderDropDownLabel
+            app.OrderDropDownLabel = uilabel(app.TabDaoHam);
+            app.OrderDropDownLabel.HorizontalAlignment = 'right';
+            app.OrderDropDownLabel.Position = [655 304 60 22];
+            app.OrderDropDownLabel.Text = 'Bậc sai số';
+
+            % Create OrderDropDown
+            app.OrderDropDown = uidropdown(app.TabDaoHam);
+            app.OrderDropDown.Items = {'O(h)', 'O(h^2)', 'O(h^3)', 'O(h^4)'};
+            app.OrderDropDown.Position = [746 305 100 22];
+            app.OrderDropDown.Value = 'O(h)';
+
+            % Create xiEditFieldLabel
+            app.xiEditFieldLabel = uilabel(app.TabDaoHam);
+            app.xiEditFieldLabel.HorizontalAlignment = 'right';
+            app.xiEditFieldLabel.Position = [655 349 46 22];
+            app.xiEditFieldLabel.Text = 'Nhập xi';
+
+            % Create xiEditField
+            app.xiEditField = uieditfield(app.TabDaoHam, 'numeric');
+            app.xiEditField.Position = [746 349 100 22];
+            app.xiEditField.Value = 1;
+
+            % Create TabTichPhan
+            app.TabTichPhan = uitab(app.TabGroup);
+            app.TabTichPhan.Title = 'TabTichPhan';
+
+            % Create TPUIAxes
+            app.TPUIAxes = uiaxes(app.TabTichPhan);
+            title(app.TPUIAxes, 'Các nút tính tích phân')
+            xlabel(app.TPUIAxes, 'x')
+            ylabel(app.TPUIAxes, 'y')
+            app.TPUIAxes.Position = [402 220 485 270];
+
+            % Create TPNguonLabel
+            app.TPNguonLabel = uilabel(app.TabTichPhan);
+            app.TPNguonLabel.Position = [57 515 112 24];
+            app.TPNguonLabel.Text = 'Nguồn dữ liệu';
+
+            % Create TPNguonDropDown
+            app.TPNguonDropDown = uidropdown(app.TabTichPhan);
+            app.TPNguonDropDown.Items = {'Hàm số', 'Bảng x, y'};
+            app.TPNguonDropDown.ItemsData = {'ham', 'bang'};
+            app.TPNguonDropDown.ValueChangedFcn = createCallbackFcn(app, @TPNguonDropDownValueChanged2, true);
+            app.TPNguonDropDown.Position = [177 515 190 26];
+            app.TPNguonDropDown.Value = 'ham';
+
+            % Create TPPhuongPhapLabel
+            app.TPPhuongPhapLabel = uilabel(app.TabTichPhan);
+            app.TPPhuongPhapLabel.Position = [402 515 120 24];
+            app.TPPhuongPhapLabel.Text = 'Phương pháp';
+
+            % Create TPPhuongPhapDropDown
+            app.TPPhuongPhapDropDown = uidropdown(app.TabTichPhan);
+            app.TPPhuongPhapDropDown.Items = {'Hình thang', 'Simpson 1/3', 'Simpson 3/8'};
+            app.TPPhuongPhapDropDown.ItemsData = {'hinhthang', 'simpson13', 'simpson38'};
+            app.TPPhuongPhapDropDown.ValueChangedFcn = createCallbackFcn(app, @TPPhuongPhapDropDownValueChanged, true);
+            app.TPPhuongPhapDropDown.Position = [532 515 350 26];
+            app.TPPhuongPhapDropDown.Value = 'hinhthang';
+
+            % Create TPHamPanel
+            app.TPHamPanel = uipanel(app.TabTichPhan);
+            app.TPHamPanel.Title = 'Hàm số và khoảng tích phân';
+            app.TPHamPanel.Position = [57 265 310 230];
+
+            % Create TPBieuThucLabel
+            app.TPBieuThucLabel = uilabel(app.TPHamPanel);
+            app.TPBieuThucLabel.Position = [14 167 280 22];
+            app.TPBieuThucLabel.Text = 'f(x)';
+
+            % Create TPBieuThucEditField
+            app.TPBieuThucEditField = uieditfield(app.TPHamPanel, 'text');
+            app.TPBieuThucEditField.ValueChangedFcn = createCallbackFcn(app, @TPBangDuLieuCellEdit, true);
+            app.TPBieuThucEditField.Position = [14 138 280 28];
+            app.TPBieuThucEditField.Value = 'x.^3.*sin(x)';
+
+            % Create TPCanALabel
+            app.TPCanALabel = uilabel(app.TPHamPanel);
+            app.TPCanALabel.Position = [14 105 80 22];
+            app.TPCanALabel.Text = 'Cận a';
+
+            % Create TPCanAEditField
+            app.TPCanAEditField = uieditfield(app.TPHamPanel, 'numeric');
+            app.TPCanAEditField.ValueChangedFcn = createCallbackFcn(app, @TPBangDuLieuCellEdit, true);
+            app.TPCanAEditField.Position = [14 78 80 27];
+
+            % Create TPCanBLabel
+            app.TPCanBLabel = uilabel(app.TPHamPanel);
+            app.TPCanBLabel.Position = [112 105 80 22];
+            app.TPCanBLabel.Text = 'Cận b';
+
+            % Create TPCanBEditField
+            app.TPCanBEditField = uieditfield(app.TPHamPanel, 'numeric');
+            app.TPCanBEditField.ValueChangedFcn = createCallbackFcn(app, @TPBangDuLieuCellEdit, true);
+            app.TPCanBEditField.Position = [112 78 80 27];
+            app.TPCanBEditField.Value = 1;
+
+            % Create TPNLabel
+            app.TPNLabel = uilabel(app.TPHamPanel);
+            app.TPNLabel.Position = [210 105 86 22];
+            app.TPNLabel.Text = 'Số khoảng N';
+
+            % Create TPNEditField
+            app.TPNEditField = uieditfield(app.TPHamPanel, 'numeric');
+            app.TPNEditField.ValueChangedFcn = createCallbackFcn(app, @TPBangDuLieuCellEdit, true);
+            app.TPNEditField.Position = [210 78 84 27];
+            app.TPNEditField.Value = 12;
+
+            % Create TPHuongDanLabel
+            app.TPHuongDanLabel = uilabel(app.TPHamPanel);
+            app.TPHuongDanLabel.WordWrap = 'on';
+            app.TPHuongDanLabel.Position = [14 17 280 47];
+            app.TPHuongDanLabel.Text = {'Biến x; sin, cos, exp, log, sqrt, abs...'; 'Ví dụ: x.^3.*sin(x). N tối đa 100000.'};
+
+            % Create TPBangPanel
+            app.TPBangPanel = uipanel(app.TabTichPhan);
+            app.TPBangPanel.Title = 'Bảng dữ liệu (x tăng nghiêm ngặt)';
+            app.TPBangPanel.Visible = 'off';
+            app.TPBangPanel.Position = [57 265 310 230];
+
+            % Create TPBangDuLieu
+            app.TPBangDuLieu = uitable(app.TPBangPanel);
+            app.TPBangDuLieu.ColumnName = {'x'; 'y'};
+            app.TPBangDuLieu.ColumnWidth = {130, 130};
+            app.TPBangDuLieu.RowName = {};
+            app.TPBangDuLieu.ColumnEditable = [true true];
+            app.TPBangDuLieu.CellEditCallback = createCallbackFcn(app, @TPBangDuLieuCellEdit, true);
+            app.TPBangDuLieu.Position = [12 45 284 161];
+
+            % Create TPThemDongButton
+            app.TPThemDongButton = uibutton(app.TPBangPanel, 'push');
+            app.TPThemDongButton.ButtonPushedFcn = createCallbackFcn(app, @TPThemDongButtonPushed, true);
+            app.TPThemDongButton.Position = [12 10 132 27];
+            app.TPThemDongButton.Text = 'Thêm dòng';
+
+            % Create TPXoaDongButton
+            app.TPXoaDongButton = uibutton(app.TPBangPanel, 'push');
+            app.TPXoaDongButton.ButtonPushedFcn = createCallbackFcn(app, @TPXoaDongButtonPushed, true);
+            app.TPXoaDongButton.Position = [162 10 134 27];
+            app.TPXoaDongButton.Text = 'Bỏ dòng cuối';
+
+            % Create TPDieuKienLabel
+            app.TPDieuKienLabel = uilabel(app.TabTichPhan);
+            app.TPDieuKienLabel.WordWrap = 'on';
+            app.TPDieuKienLabel.Position = [57 213 310 40];
+            app.TPDieuKienLabel.Text = 'N là số khoảng; có N+1 điểm.';
+
+            % Create TPKetQuaLabel
+            app.TPKetQuaLabel = uilabel(app.TabTichPhan);
+            app.TPKetQuaLabel.FontWeight = 'bold';
+            app.TPKetQuaLabel.Position = [57 172 95 30];
+            app.TPKetQuaLabel.Text = 'Tích phân I';
+
+            % Create TPKetQuaEditField
+            app.TPKetQuaEditField = uieditfield(app.TabTichPhan, 'text');
+            app.TPKetQuaEditField.Editable = 'off';
+            app.TPKetQuaEditField.Position = [152 172 215 30];
+
+            % Create TPTinhButton
+            app.TPTinhButton = uibutton(app.TabTichPhan, 'push');
+            app.TPTinhButton.ButtonPushedFcn = createCallbackFcn(app, @TPTinhButtonPushed, true);
+            app.TPTinhButton.Position = [57 121 145 35];
+            app.TPTinhButton.Text = 'Tính tích phân';
+
+            % Create TPDatLaiButton
+            app.TPDatLaiButton = uibutton(app.TabTichPhan, 'push');
+            app.TPDatLaiButton.ButtonPushedFcn = createCallbackFcn(app, @TPDatLaiButtonPushed, true);
+            app.TPDatLaiButton.Position = [222 121 145 35];
+            app.TPDatLaiButton.Text = 'Đặt lại';
+
+            % Create TPThongTinLabel
+            app.TPThongTinLabel = uilabel(app.TabTichPhan);
+            app.TPThongTinLabel.WordWrap = 'on';
+            app.TPThongTinLabel.Position = [402 143 480 60];
+            app.TPThongTinLabel.Text = 'Kết quả là tích phân có dấu.';
+
+            % Create TPTrangThaiLabel
+            app.TPTrangThaiLabel = uilabel(app.TabTichPhan);
+            app.TPTrangThaiLabel.WordWrap = 'on';
+            app.TPTrangThaiLabel.FontColor = [0.18 0.18 0.18];
+            app.TPTrangThaiLabel.Position = [57 47 825 58];
+            app.TPTrangThaiLabel.Text = 'Sẵn sàng. Nhập dữ liệu và nhấn Tính tích phân.';
+
+            % Create TabGioiThieuNhom
+            app.TabGioiThieuNhom = uitab(app.TabGroup);
+            app.TabGioiThieuNhom.Title = 'TabGioiThieuNhom';
+
+            % Create GiithiunhmLabel
+            app.GiithiunhmLabel = uilabel(app.TabGioiThieuNhom);
+            app.GiithiunhmLabel.FontName = 'Times New Roman';
+            app.GiithiunhmLabel.FontSize = 48;
+            app.GiithiunhmLabel.Position = [57 495 339 64];
+            app.GiithiunhmLabel.Text = 'Giới thiệu nhóm:';
+
+            % Create NguynQuangTng24207047Label
+            app.NguynQuangTng24207047Label = uilabel(app.TabGioiThieuNhom);
+            app.NguynQuangTng24207047Label.FontName = 'Times New Roman';
+            app.NguynQuangTng24207047Label.FontSize = 24;
+            app.NguynQuangTng24207047Label.Position = [53 228 455 32];
+            app.NguynQuangTng24207047Label.Text = 'Nguyễn Quang Tùng                        24207047';
+
+            % Create TnThtThinBo24207004Label
+            app.TnThtThinBo24207004Label = uilabel(app.TabGioiThieuNhom);
+            app.TnThtThinBo24207004Label.FontName = 'Times New Roman';
+            app.TnThtThinBo24207004Label.FontSize = 24;
+            app.TnThtThinBo24207004Label.Position = [53 360 459 32];
+            app.TnThtThinBo24207004Label.Text = 'Tôn Thất Thiên Bảo                          24207004';
+
+            % Create NguynNgcMinhTho24207041Label
+            app.NguynNgcMinhTho24207041Label = uilabel(app.TabGioiThieuNhom);
+            app.NguynNgcMinhTho24207041Label.FontName = 'Times New Roman';
+            app.NguynNgcMinhTho24207041Label.FontSize = 24;
+            app.NguynNgcMinhTho24207041Label.Position = [53 297 458 32];
+            app.NguynNgcMinhTho24207041Label.Text = 'Nguyễn Ngọc Minh Thảo                 24207041';
+
+            % Create TabnisuyLabel
+            app.TabnisuyLabel = uilabel(app.TabGioiThieuNhom);
+            app.TabnisuyLabel.FontName = 'Times New Roman';
+            app.TabnisuyLabel.FontSize = 24;
+            app.TabnisuyLabel.Position = [628 297 117 32];
+            app.TabnisuyLabel.Text = 'Tab nội suy';
+
+            % Create TabtmnghimohmLabel
+            app.TabtmnghimohmLabel = uilabel(app.TabGioiThieuNhom);
+            app.TabtmnghimohmLabel.FontName = 'Times New Roman';
+            app.TabtmnghimohmLabel.FontSize = 24;
+            app.TabtmnghimohmLabel.Position = [628 228 253 32];
+            app.TabtmnghimohmLabel.Text = 'Tab tìm nghiệm, đạo hàm';
+
+            % Create LPhiHng22207112Label
+            app.LPhiHng22207112Label = uilabel(app.TabGioiThieuNhom);
+            app.LPhiHng22207112Label.FontName = 'Times New Roman';
+            app.LPhiHng22207112Label.FontSize = 24;
+            app.LPhiHng22207112Label.Position = [53 161 454 32];
+            app.LPhiHng22207112Label.Text = 'Lý Phi Hùng                                     22207112';
+
+            % Create TabhiquyLabel
+            app.TabhiquyLabel = uilabel(app.TabGioiThieuNhom);
+            app.TabhiquyLabel.FontName = 'Times New Roman';
+            app.TabhiquyLabel.FontSize = 24;
+            app.TabhiquyLabel.Position = [628 360 119 32];
+            app.TabhiquyLabel.Text = 'Tab hồi quy';
+
+            % Create TabtchphnLabel
+            app.TabtchphnLabel = uilabel(app.TabGioiThieuNhom);
+            app.TabtchphnLabel.FontName = 'Times New Roman';
+            app.TabtchphnLabel.FontSize = 24;
+            app.TabtchphnLabel.Position = [628 161 135 32];
+            app.TabtchphnLabel.Text = 'Tab tích phân';
+
+            % Create PhncngLabel
+            app.PhncngLabel = uilabel(app.TabGioiThieuNhom);
+            app.PhncngLabel.FontName = 'Times New Roman';
+            app.PhncngLabel.FontSize = 24;
+            app.PhncngLabel.Position = [628 427 106 32];
+            app.PhncngLabel.Text = 'Phân công';
+
+            % Create TnLabel
+            app.TnLabel = uilabel(app.TabGioiThieuNhom);
+            app.TnLabel.FontName = 'Times New Roman';
+            app.TnLabel.FontSize = 24;
+            app.TnLabel.Position = [53 427 42 32];
+            app.TnLabel.Text = 'Tên';
+
+            % Create MSSVLabel
+            app.MSSVLabel = uilabel(app.TabGioiThieuNhom);
+            app.MSSVLabel.FontName = 'Times New Roman';
+            app.MSSVLabel.FontSize = 24;
+            app.MSSVLabel.Position = [402 427 70 32];
+            app.MSSVLabel.Text = 'MSSV';
+
+            % Show the figure after all components are created
+            app.UIFigure.Visible = 'on';
+        end
+    end
+
+    % App creation and deletion
+    methods (Access = public)
+
+        % Construct app
+        function app = DoAnThppt
+
+            % Create UIFigure and components
+            createComponents(app)
+
+            % Register the app with App Designer
+            registerApp(app, app.UIFigure)
+
+            % Execute the startup function
+            runStartupFcn(app, @startupFcn)
+
+            if nargout == 0
+                clear app
+            end
+        end
+
+        % Code that executes before app deletion
+        function delete(app)
+
+            % Delete UIFigure when app is deleted
+            delete(app.UIFigure)
+        end
+    end
+end

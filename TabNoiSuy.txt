@@ -1,0 +1,76 @@
+Trích từ phần Private Functions của file Noi_suy.mlapp.
+
+function kq = noiSuy(app, pp, x, y)
+    x = x(:).';  y = y(:).';
+    if numel(x) ~= numel(y)
+        error('Số phần tử x (%d) và y (%d) không bằng nhau.', numel(x), numel(y));
+    end
+    if numel(x) < 2
+        error('Cần ít nhất 2 mốc nội suy.');
+    end
+    if numel(unique(x)) < numel(x)
+        error('Các mốc x phải khác nhau từng đôi.');
+    end
+    switch pp
+        case 'Newton',   kq = app.noiSuyNewton(x, y);
+        case 'Lagrange', kq = app.noiSuyLagrange(x, y);
+    end
+end
+ 
+function kq = noiSuyNewton(app, x, y)
+    n = numel(x);
+    T = nan(n, n);                       % bang ty sai phan
+    T(:,1) = y.';
+    for j = 2:n
+        for i = 1:n-j+1
+            T(i,j) = (T(i+1,j-1) - T(i,j-1)) / (x(i+j-1) - x(i));
+        end
+    end
+    c = T(1,:);                          % he so Newton
+    p = c(n);                            % khai trien theo Horner
+    for k = n-1:-1:1
+        p = conv(p, [1 -x(k)]);
+        p(end) = p(end) + c(k);
+    end
+    kq.bang = T;
+    kq.p    = p;
+    kq.f    = @(t) app.giaTriNewton(c, x, t);
+    kq.pt   = ['P(x) = ' app.daThucChuoi(p)];
+    kq.ptNewton = app.dangNewton(c, x);
+end
+ 
+function kq = noiSuyLagrange(app, x, y)
+    n = numel(x);
+    p = zeros(1, n);
+    for i = 1:n
+        tu = 1;  mau = 1;
+        for j = [1:i-1, i+1:n]
+            tu  = conv(tu, [1 -x(j)]);
+            mau = mau * (x(i) - x(j));
+        end
+        p = p + y(i) * tu / mau;
+    end
+    kq.p  = p;
+    kq.f  = @(t) app.giaTriLagrange(x, y, t);
+    kq.pt = ['P(x) = ' app.daThucChuoi(p)];
+end
+ 
+function v = giaTriNewton(~, c, x, t)
+    n = numel(c);
+    v = c(n) * ones(size(t));
+    for k = n-1:-1:1
+        v = c(k) + (t - x(k)) .* v;
+    end
+end
+ 
+function v = giaTriLagrange(~, x, y, t)
+    n = numel(x);
+    v = zeros(size(t));
+    for i = 1:n
+        L = ones(size(t));
+        for j = [1:i-1, i+1:n]
+            L = L .* (t - x(j)) / (x(i) - x(j));
+        end
+        v = v + y(i) * L;
+    end
+end

@@ -1,0 +1,208 @@
+    methods (Access = private)
+        % ===========================================================$
+        % Function cho TabTimNghiem
+        % ===========================================================$
+        function Excute(app)
+            func = app.EditFieldFunction.Value;
+            dis = strtrim(app.EditFieldDistance.Value);
+            error = app.EditFieldError.Value;
+            metd = app.KnobMethod.Value;
+            app.LabelErrorReport.Text = 'Không có lỗi xảy ra';
+            
+            f = str2func(['@(x) ' vectorize(func)]); % Lay ham so
+
+            arr = sscanf(dis, '[%f, %f]'); % Lay khoang phan ly nghiem
+            if numel(arr) == 2
+                a = arr(1);
+                b = arr(2);
+            else
+                app.LabelErrorReport.Text = sprintf('Vui lòng nhập khoảng phân ly hoặc nhập lại\nkhoảng phân ly cho đúng cấu trúc.');
+                return;
+            end
+
+            t = linspace(a, b, 10000);
+            y = f(t);
+
+            switch metd
+                case 'Bisection'
+                    [r, N] = solveBisection(app, f, a, b, error);
+                case 'FixedPoint'
+                    [r, N] = solveFixedPoint(app, f, a, b, error);
+                case 'Newton'
+                    [r, N] = solveNewton(app, f, a, b, error);
+                case 'Secant'
+                    [r, N] = solveSecant(app, f, a, b, error);
+            end
+
+            cla(app.UIAxes1);
+            hold(app.UIAxes1, 'on');
+
+            plot(app.UIAxes1, t, y, 'b-', 'LineWidth', 1.8, 'DisplayName', 'f(x)');
+            yline(app.UIAxes1, 0, 'k--', 'LineWidth', 1.2, 'DisplayName', 'y = 0');
+
+            rd = str2double(r);
+            if ~isnan(rd) && isreal(rd)
+                plot(app.UIAxes1, rd, f(rd), 'ro', 'MarkerSize', 8, 'MarkerFaceColor', 'r', ...
+                    'DisplayName', sprintf('Nghiệm (x ≈ %.6f)', rd));
+            end
+            hold(app.UIAxes1, 'off');
+            grid(app.UIAxes1, 'on');
+            legend(app.UIAxes1, 'Location', 'best');
+            xlabel(app.UIAxes1, 'x');
+            ylabel(app.UIAxes1, 'f(x)');
+            title(app.UIAxes1, ['Đồ thị hàm số trên khoảng [', num2str(a), ', ', num2str(b), ']']);
+
+            app.EditFieldRoot.Value = r;
+            app.EditFieldLoop.Value = N;
+        end
+        
+        function [root, iter] = solveBisection(app, fx, a, b, e)
+            fa = fx(a);
+            fb = fx(b);
+            if fa == 0
+                root = num2str(a); iter = 0; return;
+            elseif fb == 0
+                root = num2str(b); iter = 0; return;
+            elseif fa * fb > 0
+                app.LabelErrorReport.Text = 'Khoảng phân ly không đổi dấu: f(a)*f(b) > 0.';
+                root = '';
+                iter = 0;
+                return;
+            end
+
+            iter = 0;
+            maxIter = 10000;
+            while (b - a) / 2 >= e && iter < maxIter
+                iter = iter + 1;
+                c = (a + b) / 2;
+                fc = fx(c);
+                if fc == 0
+                    a = c; b = c;
+                    break;
+                elseif fa * fc < 0
+                    b = c; fb = fc;
+                else
+                    a = c; fa = fc;
+                end
+            end
+            if iter == maxIter
+                app.LabelErrorReport.Text = 'Vượt quá số lần lặp tối đa.';
+            end
+            root = (a + b) / 2;
+            root = num2str(root);
+        end
+        
+        function [root, iter] = solveFixedPoint(app, gx, a, b, e)
+            x0 = (a + b) / 2;
+            iter = 0;
+            maxIter = 10000;
+            while iter < maxIter
+                iter = iter + 1;
+                x1 = gx(x0);
+                if isnan(x1) || isinf(x1)
+                    app.LabelErrorReport.Text = 'Quá trình lặp phân kỳ hoặc không xác định.';
+                    root = '';
+                    return;
+                end
+                if abs(x1 - x0) < e
+                    root = num2str(x1);
+                    return;
+                end
+                x0 = x1;
+            end
+            app.LabelErrorReport.Text = 'Vượt quá số lần lặp tối đa.';
+            root = num2str(x1);
+        end
+        
+        function [root, iter] = solveNewton(app, fx, a, b, e)
+            syms x
+            fSym = fx(x);
+            dfFunc = matlabFunction(diff(fSym, x, 1), 'Vars', x);
+            d2fFunc = matlabFunction(diff(fSym, x, 2), 'Vars', x);
+
+            fa = fx(a);
+            d2fa = d2fFunc(a);
+            if ~isnan(fa * d2fa) && (fa * d2fa > 0)
+                x0 = a;
+            else
+                x0 = b;
+            end
+
+            iter = 0;
+            maxIter = 10000;
+            while iter < maxIter
+                iter = iter + 1;
+                dfx = dfFunc(x0);
+                if dfx == 0 || isnan(dfx)
+                    app.LabelErrorReport.Text = 'Đạo hàm = 0 hoặc không xác định.';
+                    root = '';
+                    return;
+                end
+                x1 = x0 - fx(x0) / dfx;
+                if isnan(x1) || isinf(x1)
+                    app.LabelErrorReport.Text = 'Phương pháp Newton không hội tụ.';
+                    root = '';
+                    return;
+                end
+                if abs(x1 - x0) < e
+                    root = num2str(x1);
+                    return;
+                end
+                x0 = x1;
+            end
+            app.LabelErrorReport.Text = 'Vượt quá số lần lặp tối đa.';
+            root = num2str(x1);
+        end
+        
+        function [root, iter] = solveSecant(app, fx, a, b, e)
+            syms x
+            fSym = fx(x);
+            d2fFunc = matlabFunction(diff(fSym, x, 2), 'Vars', x);
+
+            fa = fx(a);
+            d2fa = d2fFunc(a);
+
+            % Chọn điểm khởi đầu x0 và điểm cố định d theo điều kiện: f(x0) * f''(x0) < 0
+            if ~isnan(fa * d2fa) && (fa * d2fa < 0)
+                x0 = a;
+                d = b;
+            else
+                x0 = b;
+                d = a;
+            end
+
+            fd = fx(d);
+            iter = 0;
+            maxIter = 10000;
+
+            while iter < maxIter
+                iter = iter + 1;
+                fx0 = fx(x0);
+                denom = fd - fx0;
+
+                if denom == 0 || isnan(denom)
+                    app.LabelErrorReport.Text = 'Mẫu số dây cung = 0 hoặc không xác định.';
+                    root = '';
+                    return;
+                end
+
+                x1 = x0 - ((d - x0) / denom) * fx0;
+
+                if isnan(x1) || isinf(x1)
+                    app.LabelErrorReport.Text = 'Phương pháp dây cung không hội tụ.';
+                    root = '';
+                    return;
+                end
+
+                if abs(x1 - x0) < e
+                    root = num2str(x1);
+                    return;
+                end
+
+                x0 = x1;
+            end
+
+            app.LabelErrorReport.Text = 'Vượt quá số lần lặp tối đa.';
+            root = num2str(x1);
+        end
+    end
